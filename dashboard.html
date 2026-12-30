@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PASSCODE – Invitation-Only Access Management</title>
+<meta name="description" content="PASSCODE is a private invitation-only platform for QR-based event check-in, office attendance management, and secure invitation management.">
+<meta name="keywords" content="QR event check-in, event access management, office attendance management, invitation management, QR verification">
+<meta property="og:title" content="PASSCODE – Invitation-Only Access Management">
+<meta property="og:description" content="Private invitation-only platform for QR-based access, event management, and office attendance.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://passcode-d02ec.web.app">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PASSCODE – Invitation-Only Access Management">
+<meta name="twitter:description" content="Private invitation-only platform for QR-based access, event management, and office attendance.">
+<link rel="canonical" href="https://passcode-d02ec.web.app">
+  <script type="module" src="main.js"></script>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<!-- QR Code Generator -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<!-- html5-qrcode Scanner -->
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+<style>
+:root {
+  --bg: #0a0a0f;
+  --surface: #111118;
+  --surface2: #16161f;
+  --border: #1e1e2e;
+  --border2: #252535;
+  --accent: #7c5cfc;
+  --accent2: #5b3fd4;
+  --accent-glow: rgba(124,92,252,0.18);
+  --green: #22c55e;
+  --red: #ef4444;
+  --yellow: #f59e0b;
+  --blue: #3b82f6;
+  --text: #e8e8f0;
+  --text2: #9090b0;
+  --text3: #55556a;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 18px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 48px rgba(0,0,0,0.6);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,h2,h3,h4,h5 { font-family: 'Space Grotesk', sans-serif; line-height: 1.2; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+input, textarea, select {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  width: 100%;
+  outline: none;
+  transition: border-color .2s;
+}
+input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+input::placeholder, textarea::placeholder { color: var(--text3); }
+select option { background: var(--surface2); }
+
+button {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 10px 20px;
+  transition: all .2s;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+
+.btn-secondary {
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--border2);
+}
+.btn-secondary:hover { background: var(--border2); }
+
+.btn-danger { background: var(--red); color: #fff; }
+.btn-danger:hover { background: #dc2626; }
+
+.btn-success { background: var(--green); color: #fff; }
+.btn-success:hover { background: #16a34a; }
+
+.btn-sm { padding: 6px 14px; font-size: 12px; }
+.btn-icon { padding: 8px; border-radius: var(--radius-sm); display:inline-flex; align-items:center; justify-content:center; }
+
+/* PAGE SYSTEM */
+.page { display: none; min-height: 100vh; }
+.page.active { display: block; }
+
+/* TOAST */
+#toast-container {
+  position: fixed; top: 20px; right: 20px; z-index: 9999;
+  display: flex; flex-direction: column; gap: 8px; max-width: 340px;
+}
+.toast {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  display: flex; align-items: center; gap: 10px;
+  box-shadow: var(--shadow-lg);
+  animation: slideIn .3s ease;
+  font-size: 13px;
+}
+.toast.success { border-left: 3px solid var(--green); }
+.toast.error { border-left: 3px solid var(--red); }
+.toast.info { border-left: 3px solid var(--accent); }
+@keyframes slideIn { from { transform: translateX(100px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+/* MODAL */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.7); z-index: 8000;
+  align-items: center; justify-content: center; padding: 20px;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  width: 100%; max-width: 520px;
+  max-height: 90vh; overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+}
+.modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.modal-title { font-size: 18px; font-weight: 600; }
+.modal-close { background: none; color: var(--text2); font-size: 20px; padding: 4px 8px; }
+.modal-close:hover { color: var(--text); }
+
+/* LOADING */
+.spinner {
+  width: 36px; height: 36px; border: 3px solid var(--border2);
+  border-top-color: var(--accent); border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-overlay {
+  position: fixed; inset: 0; background: rgba(10,10,15,0.85);
+  display: flex; align-items: center; justify-content: center; z-index: 9998;
+}
+.loading-overlay.hidden { display: none; }
+
+/* NAVBAR */
+.navbar {
+  background: rgba(17,17,24,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  height: 62px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 100;
+}
+.nav-brand {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px; font-weight: 700;
+  color: var(--text); letter-spacing: -0.5px;
+}
+.nav-brand span { color: var(--accent); }
+.nav-actions { display: flex; align-items: center; gap: 8px; }
+
+/* SIDEBAR */
+.app-layout { display: flex; min-height: calc(100vh - 62px); }
+.sidebar {
+  width: 240px; min-width: 240px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 20px 12px;
+  display: flex; flex-direction: column; gap: 4px;
+  position: sticky; top: 62px; height: calc(100vh - 62px);
+  overflow-y: auto;
+}
+.sidebar-section { font-size: 11px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: .08em; padding: 12px 8px 6px; }
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px; border-radius: var(--radius-sm);
+  color: var(--text2); font-size: 13px; font-weight: 500;
+  cursor: pointer; transition: all .15s;
+  border: none; background: none; width: 100%; text-align: left;
+}
+.nav-item:hover { background: var(--surface2); color: var(--text); }
+.nav-item.active { background: var(--accent-glow); color: var(--accent); }
+.nav-item i { width: 18px; text-align: center; font-size: 14px; }
+
+/* MAIN CONTENT */
+.main-content { flex: 1; padding: 28px; overflow-x: hidden; }
+.page-header { margin-bottom: 24px; }
+.page-header h2 { font-size: 24px; font-weight: 700; }
+.page-header p { color: var(--text2); margin-top: 4px; }
+
+/* CARDS */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.stat-card .stat-value { font-size: 28px; font-weight: 700; font-family: 'Space Grotesk', sans-serif; }
+.stat-card .stat-label { font-size: 12px; color: var(--text2); }
+.stat-card .stat-icon { font-size: 20px; color: var(--accent); margin-bottom: 4px; }
+
+/* GRID */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+/* FORMS */
+.form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.form-label { font-size: 13px; font-weight: 500; color: var(--text2); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-hint { font-size: 12px; color: var(--text3); }
+
+/* BADGE */
+.badge {
+  display: inline-flex; align-items: center;
+  padding: 3px 10px; border-radius: 999px;
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em;
+}
+.badge-pending { background: rgba(245,158,11,.15); color: var(--yellow); }
+.badge-accepted { background: rgba(34,197,94,.15); color: var(--green); }
+.badge-declined { background: rgba(239,68,68,.15); color: var(--red); }
+.badge-checked_in { background: rgba(59,130,246,.15); color: var(--blue); }
+.badge-admin { background: rgba(124,92,252,.2); color: var(--accent); }
+.badge-security { background: rgba(245,158,11,.15); color: var(--yellow); }
+
+/* TABLE */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; padding: 10px 14px; font-weight: 600; color: var(--text2); border-bottom: 1px solid var(--border); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--surface2); }
+
+/* NOTIFICATION BELL */
+.notif-btn { position: relative; }
+.notif-badge {
+  position: absolute; top: -2px; right: -2px;
+  background: var(--red); color: #fff;
+  font-size: 10px; font-weight: 700;
+  width: 18px; height: 18px;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  display: none;
+}
+.notif-badge.show { display: flex; }
+
+/* AVATAR */
+.avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  object-fit: cover; background: var(--surface2);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 600; font-size: 14px; color: var(--accent);
+  border: 2px solid var(--border2);
+  flex-shrink: 0;
+}
+.avatar-lg { width: 80px; height: 80px; font-size: 28px; }
+.avatar-xl { width: 100px; height: 100px; font-size: 36px; }
+
+/* EVENT CARD */
+.event-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color .2s, transform .2s;
+}
+.event-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.event-card-banner { width: 100%; height: 160px; object-fit: cover; background: var(--surface2); }
+.event-card-body { padding: 16px; }
+.event-card-title { font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+.event-card-meta { color: var(--text2); font-size: 12px; display: flex; flex-direction: column; gap: 3px; }
+.event-card-actions { display: flex; gap: 8px; margin-top: 12px; }
+
+/* VERIFICATION CARD */
+.verify-success {
+  background: rgba(34,197,94,.08);
+  border: 1px solid rgba(34,197,94,.3);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.verify-fail {
+  background: rgba(239,68,68,.08);
+  border: 1px solid rgba(239,68,68,.3);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+/* QR */
+#qr-display canvas, #qr-display img { border-radius: var(--radius-sm); }
+.qr-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+
+/* LANDING PAGE */
+.landing-hero {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 60% 0%, rgba(124,92,252,0.12) 0%, transparent 60%),
+              radial-gradient(ellipse at 0% 80%, rgba(91,63,212,0.08) 0%, transparent 50%), var(--bg);
+  display: flex; flex-direction: column;
+}
+.landing-nav {
+  padding: 20px 48px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+.landing-brand { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: var(--text); }
+.landing-brand span { color: var(--accent); }
+.hero-content {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 80px 24px;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--accent-glow); border: 1px solid rgba(124,92,252,0.3);
+  color: var(--accent); font-size: 12px; font-weight: 600;
+  padding: 5px 14px; border-radius: 999px; margin-bottom: 28px;
+  text-transform: uppercase; letter-spacing: .08em;
+}
+.hero-title {
+  font-size: clamp(36px, 6vw, 72px);
+  font-weight: 700; letter-spacing: -2px;
+  line-height: 1.05; max-width: 800px; margin-bottom: 20px;
+}
+.hero-title span { color: var(--accent); }
+.hero-sub { color: var(--text2); font-size: 18px; max-width: 540px; margin-bottom: 40px; line-height: 1.6; }
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.hero-actions .btn-primary { font-size: 15px; padding: 13px 32px; }
+.hero-actions .btn-secondary { font-size: 15px; padding: 13px 32px; }
+.features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; padding: 60px 48px; max-width: 1100px; margin: 0 auto; width: 100%; }
+.feature-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+.feature-icon { font-size: 24px; color: var(--accent); margin-bottom: 12px; }
+.feature-title { font-weight: 600; margin-bottom: 6px; }
+.feature-desc { color: var(--text2); font-size: 13px; line-height: 1.5; }
+
+/* AUTH PAGES */
+.auth-page {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 50% 0%, rgba(124,92,252,0.1) 0%, transparent 55%), var(--bg);
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+}
+.auth-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  width: 100%; max-width: 440px;
+  box-shadow: var(--shadow-lg);
+}
+.auth-logo { text-align: center; margin-bottom: 28px; }
+.auth-logo span { font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; }
+.auth-logo span em { color: var(--accent); font-style: normal; }
+.auth-title { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+.auth-sub { color: var(--text2); font-size: 13px; margin-bottom: 24px; }
+
+/* PROFILE */
+.profile-header {
+  display: flex; align-items: center; gap: 20px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 24px; margin-bottom: 20px;
+}
+.profile-qr-section { display: flex; justify-content: center; margin: 20px 0; }
+
+/* NOTIFICATIONS */
+.notif-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 14px; border-bottom: 1px solid var(--border);
+  cursor: pointer; transition: background .15s;
+}
+.notif-item:hover { background: var(--surface2); }
+.notif-item.unread { background: rgba(124,92,252,0.05); }
+.notif-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; margin-top: 5px; }
+.notif-text { font-size: 13px; }
+.notif-time { font-size: 11px; color: var(--text3); margin-top: 3px; }
+
+/* SEARCH BOX */
+.search-box {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface2); border: 1px solid var(--border2);
+  border-radius: var(--radius-sm); padding: 8px 14px;
+}
+.search-box input {
+  background: none; border: none; padding: 0; font-size: 13px;
+}
+.search-box i { color: var(--text3); }
+
+/* SECURITY SCANNER */
+#html5qr-code-full-region { border-radius: var(--radius); overflow: hidden; }
+
+/* IMAGE UPLOAD */
+.img-upload-btn {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 8px;
+  background: var(--surface2); border: 2px dashed var(--border2);
+  border-radius: var(--radius); padding: 24px;
+  cursor: pointer; transition: border-color .2s;
+  color: var(--text2); font-size: 13px;
+}
+.img-upload-btn:hover { border-color: var(--accent); color: var(--accent); }
+.img-upload-btn i { font-size: 24px; }
+.img-preview { width: 100%; border-radius: var(--radius-sm); margin-top: 10px; max-height: 200px; object-fit: cover; display: none; }
+
+/* EMPTY STATE */
+.empty-state {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 12px; padding: 60px 20px; text-align: center;
+}
+.empty-state i { font-size: 48px; color: var(--text3); }
+.empty-state h3 { font-size: 18px; color: var(--text2); }
+.empty-state p { color: var(--text3); font-size: 13px; max-width: 300px; }
+
+/* DIVIDER */
+.divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+/* TABS */
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+.tab-btn {
+  background: none; color: var(--text2); padding: 10px 16px;
+  border-bottom: 2px solid transparent; border-radius: 0;
+  font-size: 13px; font-weight: 500;
+  transition: all .15s; cursor: pointer; border-top: none; border-left: none; border-right: none;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* USER MENU */
+.user-menu-wrap { position: relative; }
+.user-menu-dropdown {
+  position: absolute; top: calc(100% + 8px); right: 0;
+  background: var(--surface); border: 1px solid var(--border2);
+  border-radius: var(--radius); padding: 6px;
+  min-width: 180px; box-shadow: var(--shadow);
+  display: none; z-index: 200;
+}
+.user-menu-dropdown.open { display: block; }
+.user-menu-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px; border-radius: var(--radius-sm);
+  font-size: 13px; color: var(--text2); cursor: pointer;
+  background: none; border: none; width: 100%; text-align: left;
+  transition: all .15s;
+}
+.user-menu-item:hover { background: var(--surface2); color: var(--text); }
+
+/* MOBILE */
+.mobile-menu-btn { display: none; }
+.sidebar-overlay { display: none; }
+
+@media (max-width: 768px) {
+  .sidebar { position: fixed; top: 62px; left: -260px; z-index: 500; transition: left .3s; height: calc(100vh - 62px); }
+  .sidebar.open { left: 0; }
+  .sidebar-overlay { display: block; position: fixed; inset: 0; top: 62px; background: rgba(0,0,0,.5); z-index: 499; display: none; }
+  .sidebar-overlay.open { display: block; }
+  .mobile-menu-btn { display: block; }
+  .main-content { padding: 16px; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .hero-title { font-size: 32px; }
+  .landing-nav { padding: 16px 20px; }
+  .features-grid { padding: 40px 20px; }
+}
+</style>
+</head>
+<body>
+
+  <!-- Cookie Consent Overlay & Banner -->
+<div id="cookie-overlay" style="
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 15, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  backdrop-filter: blur(4px);
+">
+  <div style="
+    background: #111118;
+    border: 1px solid #1e1e2e;
+    border-radius: 18px;
+    padding: 40px;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 8px 48px rgba(0,0,0,0.6);
+    text-align: center;
+  ">
+    <div style="margin-bottom: 24px;">
+      <i class="fas fa-cookie" style="
+        font-size: 48px;
+        color: #7c5cfc;
+        margin-bottom: 16px;
+        display: block;
+      "></i>
+      <h2 style="
+        font-family: 'Space Grotesk', sans-serif;
+        color: #e8e8f0;
+        font-size: 24px;
+        margin: 0 0 12px 0;
+      ">Cookie Policy</h2>
+      <p style="
+        color: #9090b0;
+        font-size: 14px;
+        margin: 0;
+        line-height: 1.6;
+      ">
+        We use cookies to enhance your experience, analyze traffic, and remember your preferences. 
+        By accepting, you agree to our use of cookies.
+      </p>
+    </div>
+
+    <div style="margin: 28px 0; padding: 16px; background: #16161f; border-radius: 12px; text-align: left;">
+      <p style="
+        font-size: 13px;
+        color: #9090b0;
+        margin: 0;
+        line-height: 1.6;
+      ">
+        <strong style="color: #e8e8f0;">Essential Cookies:</strong> Required for site functionality<br>
+        <strong style="color: #e8e8f0;">Analytics Cookies:</strong> Help us improve your experience<br>
+        <strong style="color: #e8e8f0;">Preferences:</strong> Remember your settings
+      </p>
+    </div>
+
+    <div style="display: flex; gap: 12px; justify-content: center;">
+      <button id="cookie-reject-btn" style="
+        background: transparent;
+        border: 1px solid #252535;
+        color: #e8e8f0;
+        padding: 12px 28px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+        font-family: 'Inter', sans-serif;
+        transition: all 0.2s;
+      " onmouseover="this.style.background='#16161f'; this.style.borderColor='#7c5cfc'" onmouseout="this.style.background='transparent'; this.style.borderColor='#252535'">
+        Reject
+      </button>
+      <button id="cookie-accept-btn" style="
+        background: #7c5cfc;
+        border: none;
+        color: white;
+        padding: 12px 32px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+        font-family: 'Inter', sans-serif;
+        transition: all 0.2s;
+      " onmouseover="this.style.background='#5b3fd4'; this.style.transform='translateY(-1px)'" onmouseout="this.style.background='#7c5cfc'; this.style.transform='translateY(0)'">
+        Accept & Continue
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const overlay = document.getElementById('cookie-overlay');
+  const acceptBtn = document.getElementById('cookie-accept-btn');
+  const rejectBtn = document.getElementById('cookie-reject-btn');
+  
+  // Check if user has accepted cookies
+  const cookieConsent = localStorage.getItem('cookieConsent');
+  if (cookieConsent === 'accepted') {
+    overlay.style.display = 'none';
+    // Allow page interaction
+    document.body.style.overflow = 'auto';
+  } else {
+    // Block page interaction
+    document.body.style.overflow = 'hidden';
+  }
+  
+  // Accept cookies - hide overlay
+  acceptBtn.addEventListener('click', function() {
+    localStorage.setItem('cookieConsent', 'accepted');
+    overlay.style.display = 'none';
+    document.body.style.overflow = 'auto';
+  });
+  
+  // Reject cookies - show message but allow retry
+  rejectBtn.addEventListener('click', function() {
+    // Show rejection message
+    const previousContent = overlay.innerHTML;
+    overlay.innerHTML = `
+      <div style="
+        background: #111118;
+        border: 1px solid #ef4444;
+        border-radius: 18px;
+        padding: 40px;
+        max-width: 500px;
+        width: 90%;
+        box-shadow: 0 8px 48px rgba(0,0,0,0.6);
+        text-align: center;
+      ">
+        <div style="margin-bottom: 24px;">
+          <i class="fas fa-exclamation-circle" style="
+            font-size: 48px;
+            color: #ef4444;
+            margin-bottom: 16px;
+            display: block;
+          "></i>
+          <h2 style="
+            font-family: 'Space Grotesk', sans-serif;
+            color: #e8e8f0;
+            font-size: 24px;
+            margin: 0 0 12px 0;
+          ">Limited Access</h2>
+          <p style="
+            color: #9090b0;
+            font-size: 14px;
+            margin: 0;
+            line-height: 1.6;
+          ">
+            To use PASSCODE, you must accept our cookie policy. 
+            This helps us provide better service and remember your preferences.
+          </p>
+        </div>
+
+        <button id="cookie-accept-retry" style="
+          background: #7c5cfc;
+          border: none;
+          color: white;
+          padding: 12px 32px;
+          border-radius: 8px;
+          cursor: pointer;
+          font-size: 14px;
+          font-weight: 500;
+          font-family: 'Inter', sans-serif;
+          width: 100%;
+          transition: all 0.2s;
+          margin-top: 20px;
+        " onmouseover="this.style.background='#5b3fd4'; this.style.transform='translateY(-1px)'" onmouseout="this.style.background='#7c5cfc'; this.style.transform='translateY(0)'">
+          Accept Cookies & Continue
+        </button>
+      </div>
+    `;
+    
+    // Add retry button listener
+    document.getElementById('cookie-accept-retry').addEventListener('click', function() {
+      localStorage.setItem('cookieConsent', 'accepted');
+      overlay.style.display = 'none';
+      document.body.style.overflow = 'auto';
+    });
+  });
+})();
+</script>
+
+
+<!-- LOADING OVERLAY -->
+<div class="loading-overlay hidden" id="loading-overlay">
+  <div class="spinner"></div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div id="toast-container"></div>
+
+<!-- ==================== LANDING PAGE ==================== -->
+<div class="page active" id="page-landing">
+<div class="landing-hero">
+  <nav class="landing-nav">
+    <div class="landing-brand">PASS<span>CODE</span></div>
+    <div style="display:flex;gap:10px">
+      <button class="btn-secondary btn-sm" onclick="showPage('login')">Sign In</button>
+      <button class="btn-primary btn-sm" onclick="showPage('register')">Get Started</button>
+    </div>
+  </nav>
+  <div class="hero-content">
+    <div class="hero-tag"><i class="fas fa-lock"></i> Invitation Only</div>
+    <h1 class="hero-title">Access Control,<br><span>Reimagined</span></h1>
+    <p class="hero-sub">Private, QR-powered event access and office attendance management for organizations that demand precision.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="showPage('register')">Create Account</button>
+      <button class="btn-secondary" onclick="showPage('login')">Sign In</button>
+    </div>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fas fa-qrcode"></i></div>
+      <div class="feature-title">QR Verification</div>
+      <div class="feature-desc">Each guest receives a unique QR code. Security scans it in real-time for instant verification.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fas fa-calendar-check"></i></div>
+      <div class="feature-title">Event Management</div>
+      <div class="feature-desc">Create, manage, and track events with full invitation and attendance control.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fas fa-building"></i></div>
+      <div class="feature-title">Office Check-In</div>
+      <div class="feature-desc">Manage office attendance with the same precision as events. No more manual logs.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fas fa-shield-halved"></i></div>
+      <div class="feature-title">Security Dashboard</div>
+      <div class="feature-desc">Assign security personnel and give them a dedicated verification dashboard.</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ==================== LOGIN PAGE ==================== -->
+<div class="page" id="page-login">
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-logo"><span>PASS<em>CODE</em></span></div>
+    <h2 class="auth-title">Welcome back</h2>
+    <p class="auth-sub">Sign in to your account</p>
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <input type="email" id="login-email" placeholder="you@example.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input type="password" id="login-password" placeholder="••••••••">
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;font-size:13px">
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--text2)">
+        <input type="checkbox" id="login-remember" style="width:auto"> Remember me
+      </label>
+      <button onclick="showPage('reset-password')" style="background:none;color:var(--accent);font-size:13px;cursor:pointer">Forgot password?</button>
+    </div>
+    <button class="btn-primary" style="width:100%" onclick="doLogin()">Sign In</button>
+    <div class="divider"></div>
+    <p style="text-align:center;color:var(--text2);font-size:13px">Don't have an account? <a href="#" onclick="showPage('register')">Register</a></p>
+    <p style="text-align:center;margin-top:12px;font-size:13px"><a href="#" onclick="showPage('landing')">← Back to Home</a></p>
+  </div>
+</div>
+</div>
+
+<!-- ==================== REGISTER PAGE ==================== -->
+<div class="page" id="page-register">
+<div class="auth-page">
+  <div class="auth-card" style="max-width:500px">
+    <div class="auth-logo"><span>PASS<em>CODE</em></span></div>
+    <h2 class="auth-title">Create account</h2>
+    <p class="auth-sub">Join the platform — invite only after registration</p>
+    <div class="form-group">
+      <label class="form-label">Full Name</label>
+      <input type="text" id="reg-name" placeholder="John Doe">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" id="reg-email" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone Number</label>
+        <input type="tel" id="reg-phone" placeholder="+234...">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" id="reg-password" placeholder="Min 6 characters">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Confirm Password</label>
+        <input type="password" id="reg-confirm" placeholder="••••••••">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Profile Photo</label>
+      <div class="img-upload-btn" onclick="document.getElementById('reg-photo-input').click()">
+        <i class="fas fa-camera"></i>
+        <span id="reg-photo-label">Click to upload photo</span>
+      </div>
+      <input type="file" id="reg-photo-input" accept="image/*" style="display:none" onchange="previewRegPhoto(this)">
+      <img id="reg-photo-preview" class="img-preview" alt="Preview">
+    </div>
+    <button class="btn-primary" style="width:100%;margin-top:8px" onclick="doRegister()">Create Account</button>
+    <div class="divider"></div>
+    <p style="text-align:center;color:var(--text2);font-size:13px">Already have an account? <a href="#" onclick="showPage('login')">Sign In</a></p>
+    <p style="text-align:center;margin-top:12px;font-size:13px"><a href="#" onclick="showPage('landing')">← Back to Home</a></p>
+  </div>
+</div>
+</div>
+
+<!-- ==================== RESET PASSWORD PAGE ==================== -->
+<div class="page" id="page-reset-password">
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-logo"><span>PASS<em>CODE</em></span></div>
+    <h2 class="auth-title">Reset Password</h2>
+    <p class="auth-sub">We'll send a reset link to your email</p>
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <input type="email" id="reset-email" placeholder="you@example.com">
+    </div>
+    <button class="btn-primary" style="width:100%" onclick="doPasswordReset()">Send Reset Link</button>
+    <div class="divider"></div>
+    <p style="text-align:center;font-size:13px"><a href="#" onclick="showPage('login')">← Back to Login</a></p>
+  </div>
+</div>
+</div>
+
+<!-- ==================== APP LAYOUT (authenticated pages) ==================== -->
+<div class="page" id="page-app">
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div style="display:flex;align-items:center;gap:12px">
+      <button class="btn-icon btn-secondary mobile-menu-btn" id="mobile-menu-btn" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="nav-brand">PASS<span>CODE</span></div>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-icon btn-secondary notif-btn" id="notif-btn" onclick="navigateTo('notifications')">
+        <i class="fas fa-bell"></i>
+        <span class="notif-badge" id="notif-badge">0</span>
+      </button>
+      <div class="user-menu-wrap">
+        <button class="btn-icon btn-secondary" id="user-menu-btn" onclick="toggleUserMenu()">
+          <div class="avatar" id="nav-avatar" style="width:32px;height:32px;font-size:12px">U</div>
+        </button>
+        <div class="user-menu-dropdown" id="user-menu">
+          <button class="user-menu-item" onclick="navigateTo('profile')"><i class="fas fa-user"></i> Profile</button>
+          <button class="user-menu-item" onclick="navigateTo('dashboard')"><i class="fas fa-home"></i> Dashboard</button>
+          <div class="divider" style="margin:4px 0"></div>
+          <button class="user-menu-item" onclick="doLogout()" style="color:var(--red)"><i class="fas fa-sign-out-alt"></i> Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="app-layout">
+    <!-- SIDEBAR -->
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-section">Main</div>
+      <button class="nav-item" data-view="dashboard" onclick="navigateTo('dashboard')"><i class="fas fa-home"></i> Dashboard</button>
+      <button class="nav-item" data-view="events" onclick="navigateTo('events')"><i class="fas fa-calendar"></i> Events</button>
+      <button class="nav-item" data-view="office" onclick="navigateTo('office')"><i class="fas fa-building"></i> Office Check-Ins</button>
+      <button class="nav-item" data-view="invitations" onclick="navigateTo('invitations')"><i class="fas fa-envelope"></i> Invitations</button>
+      <div class="sidebar-section">Account</div>
+      <button class="nav-item" data-view="notifications" onclick="navigateTo('notifications')"><i class="fas fa-bell"></i> Notifications</button>
+      <button class="nav-item" data-view="profile" onclick="navigateTo('profile')"><i class="fas fa-user"></i> Profile</button>
+      <div class="sidebar-section" id="security-section" style="display:none">Security</div>
+      <button class="nav-item" data-view="security" onclick="navigateTo('security')" id="security-nav" style="display:none"><i class="fas fa-shield-halved"></i> Security Desk</button>
+      <div class="sidebar-section" id="admin-section" style="display:none">Administration</div>
+      <button class="nav-item" data-view="admin" onclick="navigateTo('admin')" id="admin-nav" style="display:none"><i class="fas fa-crown"></i> Admin Panel</button>
+    </aside>
+
+    <!-- MAIN CONTENT VIEWS -->
+    <main class="main-content">
+
+      <!-- DASHBOARD VIEW -->
+      <div class="view" id="view-dashboard">
+        <div class="page-header">
+          <h2 id="dash-greeting">Welcome back</h2>
+          <p>Here's what's happening with your account</p>
+        </div>
+        <!-- Profile card -->
+        <div class="profile-header" style="margin-bottom:20px">
+          <div id="dash-avatar-wrap"><div class="avatar avatar-lg" id="dash-avatar">U</div></div>
+          <div style="flex:1">
+            <h3 id="dash-name" style="font-size:18px;font-weight:700">Loading...</h3>
+            <p id="dash-email" style="color:var(--text2);font-size:13px"></p>
+            <p id="dash-phone" style="color:var(--text3);font-size:12px"></p>
+            <div style="margin-top:8px">
+              <span class="badge badge-admin" id="dash-passcode">PASS-000000</span>
+            </div>
+          </div>
+          <div class="qr-wrap">
+            <div id="dash-qr" style="background:#fff;padding:8px;border-radius:8px"></div>
+            <div style="display:flex;gap:8px">
+              <button class="btn-secondary btn-sm" onclick="downloadQR()"><i class="fas fa-download"></i> Download</button>
+              <button class="btn-secondary btn-sm" onclick="shareQR()"><i class="fas fa-share"></i> Share</button>
+            </div>
+          </div>
+        </div>
+        <!-- Stats -->
+        <div class="grid-4" id="dash-stats">
+          <div class="stat-card"><div class="stat-icon"><i class="fas fa-calendar"></i></div><div class="stat-value" id="stat-events-created">0</div><div class="stat-label">Events Created</div></div>
+          <div class="stat-card"><div class="stat-icon"><i class="fas fa-check-circle"></i></div><div class="stat-value" id="stat-events-attended">0</div><div class="stat-label">Events Attended</div></div>
+          <div class="stat-card"><div class="stat-icon"><i class="fas fa-building"></i></div><div class="stat-value" id="stat-office-created">0</div><div class="stat-label">Office Check-Ins Created</div></div>
+          <div class="stat-card"><div class="stat-icon"><i class="fas fa-door-open"></i></div><div class="stat-value" id="stat-office-attended">0</div><div class="stat-label">Office Check-Ins Attended</div></div>
+          <div class="stat-card"><div class="stat-icon"><i class="fas fa-envelope"></i></div><div class="stat-value" id="stat-invites">0</div><div class="stat-label">Invitations Received</div></div>
+          <div class="stat-card"><div class="stat-icon"><i class="fas fa-shield-halved"></i></div><div class="stat-value" id="stat-security">0</div><div class="stat-label">Security Assignments</div></div>
+        </div>
+      </div>
+
+      <!-- EVENTS VIEW -->
+      <div class="view" id="view-events" style="display:none">
+        <div class="page-header" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+          <div><h2>Events</h2><p>Manage your events</p></div>
+          <button class="btn-primary" onclick="openCreateEvent()"><i class="fas fa-plus"></i> Create Event</button>
+        </div>
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchEventTab('my')" id="etab-my">My Events</button>
+          <button class="tab-btn" onclick="switchEventTab('all')" id="etab-all">All Events</button>
+        </div>
+        <div class="tab-content active" id="etab-content-my">
+          <div id="my-events-grid" class="grid-3"></div>
+        </div>
+        <div class="tab-content" id="etab-content-all">
+          <div id="all-events-grid" class="grid-3"></div>
+        </div>
+      </div>
+
+      <!-- EVENT DETAIL VIEW -->
+      <div class="view" id="view-event-detail" style="display:none">
+        <button class="btn-secondary btn-sm" style="margin-bottom:16px" onclick="navigateTo('events')"><i class="fas fa-arrow-left"></i> Back to Events</button>
+        <div id="event-detail-content"></div>
+      </div>
+
+      <!-- OFFICE VIEW -->
+      <div class="view" id="view-office" style="display:none">
+        <div class="page-header" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+          <div><h2>Office Check-Ins</h2><p>Manage office attendance</p></div>
+          <button class="btn-primary" onclick="openCreateOffice()"><i class="fas fa-plus"></i> Create Office Check-In</button>
+        </div>
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchOfficeTab('my')" id="otab-my">My Check-Ins</button>
+          <button class="tab-btn" onclick="switchOfficeTab('all')" id="otab-all">All Check-Ins</button>
+        </div>
+        <div class="tab-content active" id="otab-content-my">
+          <div id="my-office-grid" class="grid-3"></div>
+        </div>
+        <div class="tab-content" id="otab-content-all">
+          <div id="all-office-grid" class="grid-3"></div>
+        </div>
+      </div>
+
+      <!-- OFFICE DETAIL VIEW -->
+      <div class="view" id="view-office-detail" style="display:none">
+        <button class="btn-secondary btn-sm" style="margin-bottom:16px" onclick="navigateTo('office')"><i class="fas fa-arrow-left"></i> Back to Office Check-Ins</button>
+        <div id="office-detail-content"></div>
+      </div>
+
+      <!-- INVITATIONS VIEW -->
+      <div class="view" id="view-invitations" style="display:none">
+        <div class="page-header"><h2>Invitations</h2><p>Your event and office invitations</p></div>
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchInviteTab('events')" id="itab-events">Event Invitations</button>
+          <button class="tab-btn" onclick="switchInviteTab('office')" id="itab-office">Office Invitations</button>
+        </div>
+        <div class="tab-content active" id="itab-content-events">
+          <div id="event-invitations-list"></div>
+        </div>
+        <div class="tab-content" id="itab-content-office">
+          <div id="office-invitations-list"></div>
+        </div>
+      </div>
+
+      <!-- NOTIFICATIONS VIEW -->
+      <div class="view" id="view-notifications" style="display:none">
+        <div class="page-header" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+          <div><h2>Notifications</h2><p>Stay updated</p></div>
+          <button class="btn-secondary btn-sm" onclick="markAllRead()">Mark All Read</button>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden">
+          <div id="notifications-list"></div>
+        </div>
+      </div>
+
+      <!-- PROFILE VIEW -->
+      <div class="view" id="view-profile" style="display:none">
+        <div class="page-header"><h2>Profile</h2><p>Your account information</p></div>
+        <div class="grid-2">
+          <div>
+            <div class="card" style="margin-bottom:16px">
+              <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px">
+                <div id="profile-avatar-wrap"><div class="avatar avatar-xl" id="profile-avatar">U</div></div>
+                <div>
+                  <h3 id="profile-name" style="font-size:18px;font-weight:700">Loading</h3>
+                  <p id="profile-passcode" style="color:var(--accent);font-size:13px;font-weight:600"></p>
+                  <p id="profile-email" style="color:var(--text2);font-size:13px"></p>
+                  <p id="profile-phone" style="color:var(--text3);font-size:12px"></p>
+                </div>
+              </div>
+              <button class="btn-secondary btn-sm" onclick="openEditProfile()"><i class="fas fa-pen"></i> Edit Profile</button>
+            </div>
+            <div class="grid-2" style="gap:12px">
+              <div class="stat-card"><div class="stat-icon"><i class="fas fa-calendar"></i></div><div class="stat-value" id="p-events-created">0</div><div class="stat-label">Events Created</div></div>
+              <div class="stat-card"><div class="stat-icon"><i class="fas fa-check"></i></div><div class="stat-value" id="p-events-attended">0</div><div class="stat-label">Events Attended</div></div>
+              <div class="stat-card"><div class="stat-icon"><i class="fas fa-building"></i></div><div class="stat-value" id="p-office-created">0</div><div class="stat-label">Office Created</div></div>
+              <div class="stat-card"><div class="stat-icon"><i class="fas fa-door-open"></i></div><div class="stat-value" id="p-office-attended">0</div><div class="stat-label">Office Attended</div></div>
+              <div class="stat-card" style="grid-column:1/-1"><div class="stat-icon"><i class="fas fa-shield-halved"></i></div><div class="stat-value" id="p-security">0</div><div class="stat-label">Security Assignments</div></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:16px;font-size:16px">Your QR Code</h3>
+            <div class="profile-qr-section">
+              <div class="qr-wrap">
+                <div id="profile-qr" style="background:#fff;padding:10px;border-radius:8px"></div>
+                <div style="display:flex;gap:8px;margin-top:8px">
+                  <button class="btn-secondary btn-sm" onclick="downloadQR()"><i class="fas fa-download"></i> Download</button>
+                  <button class="btn-secondary btn-sm" onclick="shareQR()"><i class="fas fa-share"></i> Share</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECURITY VIEW -->
+      <div class="view" id="view-security" style="display:none">
+        <div class="page-header"><h2>Security Desk</h2><p>Verify and check in guests</p></div>
+        <div class="grid-2">
+          <div>
+            <div class="card" style="margin-bottom:16px">
+              <h3 style="margin-bottom:14px;font-size:15px">Select Assignment</h3>
+              <div class="form-group">
+                <label class="form-label">Assignment</label>
+                <select id="security-assignment-select" onchange="loadSecurityAssignment()">
+                  <option value="">Select an assignment...</option>
+                </select>
+              </div>
+            </div>
+            <div class="card" style="margin-bottom:16px">
+              <h3 style="margin-bottom:14px;font-size:15px">Scan QR Code</h3>
+              <div id="html5qr-code-full-region" style="width:100%"></div>
+              <div style="display:flex;gap:8px;margin-top:12px">
+                <button class="btn-primary btn-sm" onclick="startQRScanner()" id="start-scan-btn"><i class="fas fa-camera"></i> Start Scanner</button>
+                <button class="btn-secondary btn-sm" onclick="stopQRScanner()" id="stop-scan-btn" style="display:none"><i class="fas fa-stop"></i> Stop</button>
+              </div>
+            </div>
+            <div class="card">
+              <h3 style="margin-bottom:14px;font-size:15px">Search Guest</h3>
+              <div class="form-group">
+                <input type="text" id="guest-search-input" placeholder="Name, email or PASSCODE ID">
+              </div>
+              <button class="btn-primary btn-sm" onclick="searchGuest()"><i class="fas fa-search"></i> Search</button>
+            </div>
+          </div>
+          <div>
+            <div id="verify-result"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN VIEW -->
+      <div class="view" id="view-admin" style="display:none">
+        <div class="page-header"><h2>Admin Panel</h2><p>Full system control</p></div>
+        <!-- Stats row -->
+        <div class="grid-4" style="margin-bottom:24px" id="admin-stats">
+          <div class="stat-card"><div class="stat-icon"><i class="fas fa-users"></i></div><div class="stat-value" id="a-total-users">0</div><div class="stat-label">Total Users</div></div>
+          <div class="stat-card"><div class="stat-icon"><i class="fas fa-calendar"></i></div><div class="stat-value" id="a-total-events">0</div><div class="stat-label">Total Events</div></div>
+          <div class="stat-card"><div class="stat-icon"><i class="fas fa-building"></i></div><div class="stat-value" id="a-total-office">0</div><div class="stat-label">Office Check-Ins</div></div>
+          <div class="stat-card"><div class="stat-icon"><i class="fas fa-envelope-open"></i></div><div class="stat-value" id="a-total-invites">0</div><div class="stat-label">Total Invitations</div></div>
+          <div class="stat-card"><div class="stat-icon"><i class="fas fa-check-double"></i></div><div class="stat-value" id="a-total-checkins">0</div><div class="stat-label">Total Check-Ins</div></div>
+          <div class="stat-card"><div class="stat-icon"><i class="fas fa-shield-halved"></i></div><div class="stat-value" id="a-total-security">0</div><div class="stat-label">Security Personnel</div></div>
+        </div>
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchAdminTab('users')" id="atab-users">Users</button>
+          <button class="tab-btn" onclick="switchAdminTab('events')" id="atab-events">Events</button>
+          <button class="tab-btn" onclick="switchAdminTab('office')" id="atab-office">Office Check-Ins</button>
+          <button class="tab-btn" onclick="switchAdminTab('security')" id="atab-security">Security Management</button>
+        </div>
+        <div class="tab-content active" id="atab-content-users">
+          <div class="card" style="padding:0;overflow:hidden">
+            <div class="table-wrap">
+              <table id="admin-users-table">
+                <thead><tr><th>User</th><th>PASSCODE</th><th>Email</th><th>Phone</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody id="admin-users-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="tab-content" id="atab-content-events">
+          <div class="card" style="padding:0;overflow:hidden">
+            <div class="table-wrap">
+              <table id="admin-events-table">
+                <thead><tr><th>Event</th><th>Owner</th><th>Date</th><th>Venue</th><th>Guests</th><th>Actions</th></tr></thead>
+                <tbody id="admin-events-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="tab-content" id="atab-content-office">
+          <div class="card" style="padding:0;overflow:hidden">
+            <div class="table-wrap">
+              <table id="admin-office-table">
+                <thead><tr><th>Title</th><th>Owner</th><th>Venue</th><th>Guests</th><th>Actions</th></tr></thead>
+                <tbody id="admin-office-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="tab-content" id="atab-content-security">
+          <div class="card" style="padding:0;overflow:hidden">
+            <div class="table-wrap">
+              <table id="admin-security-table">
+                <thead><tr><th>Security Email</th><th>User Name</th><th>Assignment Type</th><th>Item</th><th>Actions</th></tr></thead>
+                <tbody id="admin-security-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ==================== MODALS ==================== -->
+
+<!-- Create/Edit Event Modal -->
+<div class="modal-overlay" id="modal-event">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title" id="modal-event-title">Create Event</h3>
+      <button class="modal-close" onclick="closeModal('modal-event')"><i class="fas fa-times"></i></button>
+    </div>
+    <input type="hidden" id="edit-event-id">
+    <div class="form-group">
+      <label class="form-label">Event Title</label>
+      <input type="text" id="event-form-title" placeholder="e.g. Annual Gala 2025">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Description</label>
+      <textarea id="event-form-desc" placeholder="Event details..." rows="3"></textarea>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Date</label>
+        <input type="date" id="event-form-date">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Time</label>
+        <input type="time" id="event-form-time">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Venue</label>
+      <input type="text" id="event-form-venue" placeholder="Location or address">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Banner Image</label>
+      <div class="img-upload-btn" onclick="document.getElementById('event-banner-input').click()">
+        <i class="fas fa-image"></i>
+        <span id="event-banner-label">Upload banner image</span>
+      </div>
+      <input type="file" id="event-banner-input" accept="image/*" style="display:none" onchange="previewBanner('event',this)">
+      <img id="event-banner-preview" class="img-preview" alt="">
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn-secondary" onclick="closeModal('modal-event')">Cancel</button>
+      <button class="btn-primary" onclick="saveEvent()">Save Event</button>
+    </div>
+  </div>
+</div>
+
+<!-- Create/Edit Office Modal -->
+<div class="modal-overlay" id="modal-office">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title" id="modal-office-title">Create Office Check-In</h3>
+      <button class="modal-close" onclick="closeModal('modal-office')"><i class="fas fa-times"></i></button>
+    </div>
+    <input type="hidden" id="edit-office-id">
+    <div class="form-group">
+      <label class="form-label">Title</label>
+      <input type="text" id="office-form-title" placeholder="e.g. Q1 Team Check-In">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Description</label>
+      <textarea id="office-form-desc" placeholder="Details..." rows="3"></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Venue</label>
+      <input type="text" id="office-form-venue" placeholder="Office location">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Banner Image</label>
+      <div class="img-upload-btn" onclick="document.getElementById('office-banner-input').click()">
+        <i class="fas fa-image"></i>
+        <span id="office-banner-label">Upload banner image</span>
+      </div>
+      <input type="file" id="office-banner-input" accept="image/*" style="display:none" onchange="previewBanner('office',this)">
+      <img id="office-banner-preview" class="img-preview" alt="">
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn-secondary" onclick="closeModal('modal-office')">Cancel</button>
+      <button class="btn-primary" onclick="saveOffice()">Save Check-In</button>
+    </div>
+  </div>
+</div>
+
+<!-- Manage Guests Modal -->
+<div class="modal-overlay" id="modal-guests">
+  <div class="modal" style="max-width:600px">
+    <div class="modal-header">
+      <h3 class="modal-title" id="modal-guests-title">Manage Guests</h3>
+      <button class="modal-close" onclick="closeModal('modal-guests')"><i class="fas fa-times"></i></button>
+    </div>
+    <input type="hidden" id="guests-item-id">
+    <input type="hidden" id="guests-item-type">
+    <div class="form-group" style="margin-bottom:8px">
+      <label class="form-label">Invite by Email</label>
+      <div style="display:flex;gap:8px">
+        <input type="email" id="invite-email-input" placeholder="guest@example.com">
+        <button class="btn-primary btn-sm" onclick="addGuest()" style="white-space:nowrap">Add Guest</button>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <h4 style="font-size:14px;font-weight:600;margin-bottom:12px">Guest List</h4>
+    <div id="guests-list-container"></div>
+  </div>
+</div>
+
+<!-- Assign Security Modal -->
+<div class="modal-overlay" id="modal-security-assign">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title">Assign Security</h3>
+      <button class="modal-close" onclick="closeModal('modal-security-assign')"><i class="fas fa-times"></i></button>
+    </div>
+    <input type="hidden" id="sec-assign-item-id">
+    <input type="hidden" id="sec-assign-item-type">
+    <div class="form-group">
+      <label class="form-label">Assign User by Email</label>
+      <input type="email" id="sec-assign-email" placeholder="security@example.com">
+    </div>
+    <p style="color:var(--text2);font-size:12px;margin-bottom:12px">The user must have a PASSCODE account.</p>
+    <div class="form-group">
+      <label class="form-label">Current Security Personnel</label>
+      <div id="security-assigned-list"></div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn-secondary" onclick="closeModal('modal-security-assign')">Close</button>
+      <button class="btn-primary" onclick="assignSecurity()">Assign</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Profile Modal -->
+<div class="modal-overlay" id="modal-edit-profile">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title">Edit Profile</h3>
+      <button class="modal-close" onclick="closeModal('modal-edit-profile')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Full Name</label>
+      <input type="text" id="edit-name">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Phone Number</label>
+      <input type="tel" id="edit-phone">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Profile Photo</label>
+      <div class="img-upload-btn" onclick="document.getElementById('edit-photo-input').click()">
+        <i class="fas fa-camera"></i>
+        <span>Click to change photo</span>
+      </div>
+      <input type="file" id="edit-photo-input" accept="image/*" style="display:none" onchange="previewEditPhoto(this)">
+      <img id="edit-photo-preview" class="img-preview" alt="">
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn-secondary" onclick="closeModal('modal-edit-profile')">Cancel</button>
+      <button class="btn-primary" onclick="saveProfile()">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Modal -->
+<div class="modal-overlay" id="modal-confirm">
+  <div class="modal" style="max-width:400px">
+    <div class="modal-header">
+      <h3 class="modal-title" id="confirm-title">Confirm Action</h3>
+      <button class="modal-close" onclick="closeModal('modal-confirm')"><i class="fas fa-times"></i></button>
+    </div>
+    <p id="confirm-message" style="color:var(--text2);margin-bottom:20px"></p>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn-secondary" onclick="closeModal('modal-confirm')">Cancel</button>
+      <button class="btn-danger" id="confirm-action-btn">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- Firebase SDKs -->
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5732490840250273"
+     crossorigin="anonymous"></script>
+
+</body>
+</html>

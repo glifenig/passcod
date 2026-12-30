@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PASSCODE - Help & FAQ</title>
+<meta name="msvalidate.01" content="95DBC10104F5B2FDA796940480D17D81" />
+<!-- Character Encoding & Viewport -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Theme & Browser Configuration -->
+<meta name="theme-color" content="#1a1a1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<!-- Web App Manifest -->
+<link rel="manifest" href="site.webmanifest">
+
+<!-- Favicons -->
+<link rel="icon" href="/logo.png" type="image/png">
+<link rel="apple-touch-icon" href="/logo.png">
+
+<!-- Windows Configuration -->
+<meta name="msapplication-config" content="/browserconfig.xml">
+
+<!-- Preconnect to External Resources -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="dns-prefetch" href="https://www.google-analytics.com">
+
+<!-- Alternative Links -->
+<link rel="alternate" hreflang="en" href="https://passcod.vercel.app/">
+<meta name="robots" content="noindex, follow">
+    <meta name="author" content="PASSCODE">
+    <link rel="canonical" href="https://passcod.vercel.app/404-Page.html">
+    
+    <!-- Theme & Branding -->
+    <meta name="theme-color" content="#1a1a1a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    
+    <!-- Favicons -->
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="apple-touch-icon" href="logo.png">
+    
+    <!-- Open Graph -->
+    <meta property="og:description" content="The page you're looking for doesn't exist. Return to PASSCODE homepage.">
+    <meta property="og:image" content="https://passcod.vercel.app/logo.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="PASSCODE">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Page Not Found - PASSCODE">
+    <meta name="twitter:description" content="The page you're looking for doesn't exist.">
+    <meta name="twitter:image" content="https://passcod.vercel.app/logo.png">
+<meta name="google-adsense-account" content="ca-pub-5732490840250273">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+    :root {
+        --bg-primary: #0A0A0F;
+        --bg-secondary: #13131A;
+        --bg-card: #1A1A23;
+        --accent: #6C5CE7;
+        --accent-hover: #5B4CC4;
+        --accent-light: rgba(108, 92, 231, 0.1);
+        --text-primary: #FFFFFF;
+        --text-secondary: #A1A1AA;
+        --border: #27272F;
+    }
+    
+    * {
+        font-family: 'Inter', sans-serif;
+    }
+    
+    body {
+        background: var(--bg-primary);
+        color: var(--text-primary);
+    }
+    
+    .bg-gradient-radial {
+        background: radial-gradient(circle at top, rgba(108, 92, 231, 0.15) 0%, transparent 50%);
+    }
+    
+    .hero-gradient {
+        background: linear-gradient(180deg, rgba(108, 92, 231, 0.1) 0%, transparent 100%);
+    }
+    
+    .accordion-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out, opacity 0.3s ease-out, padding 0.3s ease-out;
+        opacity: 0;
+    }
+    
+    .accordion-content.active {
+        max-height: 500px;
+        opacity: 1;
+        transition: max-height 0.4s ease-in, opacity 0.4s ease-in, padding 0.3s ease-in;
+    }
+    
+    .accordion-icon {
+        transition: transform 0.3s ease;
+    }
+    
+    .accordion-button.active .accordion-icon {
+        transform: rotate(180deg);
+    }
+    
+    .faq-item.hidden {
+        display: none;
+    }
+    
+    .category-title.hidden {
+        display: none;
+    }
+    
+    .search-highlight {
+        background: var(--accent);
+        color: white;
+        border-radius: 2px;
+        padding: 0 2px;
+    }
+    
+    .btn-primary {
+        background: var(--accent);
+        transition: all 0.2s ease;
+    }
+    
+    .btn-primary:hover {
+        background: var(--accent-hover);
+        transform: translateY(-1px);
+        box-shadow: 0 8px 16px rgba(108, 92, 231, 0.3);
+    }
+    
+    .nav-link {
+        position: relative;
+        color: var(--text-secondary);
+        transition: color 0.2s ease;
+    }
+    
+    .nav-link:hover {
+        color: var(--text-primary);
+    }
+    
+    .nav-link.active {
+        color: var(--accent);
+    }
+    
+    .nav-link.active::after {
+        content: '';
+        position: absolute;
+        bottom: -8px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: var(--accent);
+        border-radius: 2px;
+    }
+    
+    .search-input:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.2);
+    }
+    
+    @media (max-width: 390px) {
+        .hero-title {
+            font-size: 2rem;
+        }
+    }
+</style>
+</head>
+<body class="antialiased">
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 border-b border-[--border] bg-[--bg-primary]/80 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-8">
+                    <a href="index.html" class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg bg-[--accent] flex items-center justify-center">
+                            <i class="fa-solid fa-qrcode text-white text-sm"></i>
+                        </div>
+                        <span class="text-xl font-semibold">PASSCODE</span>
+                    </a>
+                    <div class="hidden md:flex items-center gap-6">
+                        <a href="Features.html" class="nav-link text-sm font-medium">Features</a>
+                        <a href="About.html" class="nav-link text-sm font-medium">About</a>
+                        <a href="Help & FAQ.html" class="nav-link active text-sm font-medium">Help</a>
+                        <a href="Contact.html" class="nav-link text-sm font-medium">Contact</a>
+                    </div>
+                <div class="flex items-center gap-3">
+                    <a href="dashboard.html" class="hidden sm:block px-4 py-2 text-sm font-medium text-[--text-secondary] hover:text-white transition">Sign In</a>
+                    <a href="/dashboard" class="px-4 py-2 text-sm font-medium rounded-lg btn-primary text-white">Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative hero-gradient pt-16 pb-12 sm:pt-24 sm:pb-16">
+        <div class="absolute inset-0 bg-gradient-radial"></div>
+        <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="hero-title text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 tracking-tight">
+                Help & FAQ
+            </h1>
+            <p class="text-lg sm:text-xl text-[--text-secondary] max-w-2xl mx-auto">
+                Find answers about invites, QR codes, scanning, and event management.
+            </p>
+        </div>
+    </section>
+
+    <!-- Search Bar -->
+    <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 mb-12">
+        <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                <i class="fa-solid fa-magnifying-glass text-[--text-secondary]"></i>
+            </div>
+            <input 
+                type="text" 
+                id="searchInput"
+                placeholder="Search for answers..." 
+                class="search-input w-full pl-12 pr-4 py-4 bg-[--bg-card] border border-[--border] rounded-xl text-[--text-primary] placeholder-[--text-secondary] transition"
+            >
+        </div>
+        <div id="noResults" class="hidden mt-6 text-center text-[--text-secondary]">
+            <i class="fa-regular fa-face-frown text-3xl mb-3 block"></i>
+            <p class="text-lg">No results found. Try a different search or <a href="mailto:passcode.glife@gmail.com" class="text-[--accent] hover:underline">contact support</a>.</p>
+        </div>
+    </section>
+
+    <!-- FAQ Sections -->
+    <main class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        <div id="faqContainer" class="space-y-8">
+            
+            <!-- Getting Started -->
+            <div class="faq-category" data-category="Getting Started">
+                <h2 class="category-title flex items-center gap-3 text-xl font-semibold mb-4">
+                    <div class="w-10 h-10 rounded-lg bg-[--accent-light] flex items-center justify-center">
+                        <i class="fa-solid fa-rocket text-[--accent]"></i>
+                    </div>
+                    Getting Started
+                </h2>
+                <div class="space-y-3">
+                    <div class="faq-item bg-[--bg-card] border border-[--border] rounded-xl overflow-hidden" data-keywords="invite passcode access account signup join">
+                        <button class="accordion-button w-full px-5 py-4 flex items-center justify-between text-left hover:bg-[--bg-secondary] transition">
+                            <span class="font-medium pr-4">How do I get an invite to PASSCODE?</span>
+                            <i class="fa-solid fa-chevron-down accordion-icon text-[--text-secondary] text-sm flex-shrink-0"></i>
+                        </button>
+                        <div class="accordion-content px-5">
+                            <div class="pb-4 text-[--text-secondary] leading-relaxed">
+                                PASSCODE is invite-only. An existing user or organization admin must send you an invite to your email address. Once you receive the invitation email, click the link to create your account. If you believe you should have access, contact your event organizer or office admin.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-[--bg-card] border border-[--border] rounded-xl overflow-hidden" data-keywords="create account invited signup register">
+                        <button class="accordion-button w-full px-5 py-4 flex items-center justify-between text-left hover:bg-[--bg-secondary] transition">
+                            <span class="font-medium pr-4">How do I create my account after being invited?</span>
+                            <i class="fa-solid fa-chevron-down accordion-icon text-[--text-secondary] text-sm flex-shrink-0"></i>
+                        </button>
+                        <div class="accordion-content px-5">
+                            <div class="pb-4 text-[--text-secondary] leading-relaxed">
+                                Click the unique link in your invitation email. You'll be prompted to set a password and verify your email. Once complete, your account is active and your personal QR code is automatically generated. You can view it anytime in your dashboard.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-[--bg-card] border border-[--border] rounded-xl overflow-hidden" data-keywords="qr code find where location dashboard">
+                        <button class="accordion-button w-full px-5 py-4 flex items-center justify-between text-left hover:bg-[--bg-secondary] transition">
+                            <span class="font-medium pr-4">Where do I find my QR code?</span>
+                            <i class="fa-solid fa-chevron-down accordion-icon text-[--text-secondary] text-sm flex-shrink-0"></i>
+                        </button>
+                        <div class="accordion-content px-5">
+                            <div class="pb-4 text-[--text-secondary] leading-relaxed">
+                                Your QR code is displayed on your main dashboard after login. You can also access it from the mobile app home screen or via the "My Pass" tab. We recommend saving it to your phone's wallet or taking a screenshot for offline access.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Invites & Event Lists -->
+            <div class="faq-category" data-category="Invites & Event Lists">
+                <h2 class="category-title flex items-center gap-3 text-xl font-semibold mb-4">
+                    <div class="w-10 h-10 rounded-lg bg-[--accent-light] flex items-center justify-center">
+                        <i class="fa-solid fa-envelope-open-text text-[--accent]"></i>
+                    </div>
+                    Invites & Event Lists
+                </h2>
+                <div class="space-y-3">
+                    <div class="faq-item bg-[--bg-card] border border-[--border] rounded-xl overflow-hidden" data-keywords="create event list guest list new event">
+                        <button class="accordion-button w-full px-5 py-4 flex items-center justify-between text-left hover:bg-[--bg-secondary] transition">
+                            <span class="font-medium pr-4">How do I create an event list?</span>
+                            <i class="fa-solid fa-chevron-down accordion-icon text-[--text-secondary] text-sm flex-shrink-0"></i>
+                        </button>
+                        <div class="accordion-content px-5">
+                            <div class="pb-4 text-[--text-secondary] leading-relaxed">
+                                From your dashboard, click "New Event" and enter your event name, date, and location. Then add guests by entering their email addresses individually or uploading a CSV. Once published, your event will appear in your active events list and you can begin sending invites.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-[--bg-card] border border-[--border] rounded-xl overflow-hidden" data-keywords="add email invite notification send">
+                        <button class="accordion-button w-full px-5 py-4 flex items-center justify-between text-left hover:bg-[--bg-secondary] transition">
+                            <span class="font-medium pr-4">What happens when I add someone's email?</span>
+                            <i class="fa-solid fa-chevron-down accordion-icon text-[--text-secondary] text-sm flex-shrink-0"></i>
+                        </button>
+                        <div class="accordion-content px-5">
+                            <div class="pb-4 text-[--text-secondary] leading-relaxed">
+                                When you add an email to an event list, PASSCODE sends an instant notification to that user. If they already have an account, the event appears in their dashboard. If they're new, they receive an invite email with instructions to create their account. Their QR code will grant them access only to events they've been invited to.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-[--bg-card] border border-[--border] rounded-xl overflow-hidden" data-keywords="remove guest delete invite revoke access">
+                        <button class="accordion-button w-full px-5 py-4 flex items-center justify-between text-left hover:bg-[--bg-secondary] transition">
+                            <span class="font-medium pr-4">Can I remove someone from my event after inviting them?</span>
+                            <i class="fa-solid fa-chevron-down accordion-icon text-[--text-secondary] text-sm flex-shrink-0"></i>
+                        </button>
+                        <div class="accordion-content px-5">
+                            <div class="pb-4 text-[--text-secondary] leading-relaxed">
+                                Yes. Go to your event, select "Manage Guests", and click "Remove" next to their name. This immediately revokes their access — scanning their QR for this event will show as "Not Invited". They'll receive a notification that their invite was rescinded.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-[--bg-card] border border-[--border] rounded-xl overflow-hidden" data-keywords="forward invite share guests plus one">
+                        <button class="accordion-button w-full px-5 py-4 flex items-center justify-between text-left hover:bg-[--bg-secondary] transition">
+                            <span class="font-medium pr-4">Can guests forward their invite to others?</span>
+                            <i class="fa-solid fa-chevron-down accordion-icon text-[--text-secondary] text-sm flex-shrink-0"></i>
+                        </button>
+                        <div class="accordion-content px-5">
+                            <div class="pb-4 text-[--text-secondary] leading-relaxed">
+                                No. QR codes are tied to each user's specific account and cannot be transferred. If you want to allow +1s, enable "Allow Guest Requests" in your event settings. Guests can then request to add others, which you can approve or deny.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scanning & Check-in -->
+            <div class="faq-category" data-category="Scanning & Check-in">
+                <h2 class="category-title flex items-center gap-3 text-xl font-semibold mb-4">
+                    <div class="w-10 h-10 rounded-lg bg-[--accent-light] flex items-center justify-center">
+                        <i class="fa-solid fa-qrcode text-[--accent]"></i>
+                    </div>
+                    Scanning & Check-in
+                </h2>
+                <div class="space-y-3">
+                    <div class="faq-item bg-[--bg-card] border border-[--border] rounded-xl overflow-hidden" data-keywords="security verify scan check guests door">
+                        <button class="accordion-button w-full px-5 py-4 flex items-center justify-between text-left hover:bg-[--bg-secondary] transition">
+                            <span class="font-medium pr-4">How does event security verify guests?</span>
+                            <i class="fa-solid fa-chevron-down accordion-icon text-[--text-secondary] text-sm flex-shrink-0"></i>
+                        </button>
+                        <div class="accordion-content px-5">
+                            <div class="pb-4 text-[--text-secondary] leading-relaxed">
+                                Security staff use the PASSCODE Scanner app or dashboard. They scan a guest's QR code or search by name. The system instantly checks the current event list and displays a green "Verified" if invited, or a red "Not on List" if not. Check-in is logged with timestamp.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-[--bg-card] border border-[--border] rounded-xl overflow-hidden" data-keywords="lost qr code phone dead battery backup">
+                        <button class="accordion-button w-full px-5 py-4 flex items-center justify-between text-left hover:bg-[--bg-secondary] transition">
+                            <span class="font-medium pr-4">What if a guest loses their QR code?</span>
+                            <i class="fa-solid fa-chevron-down accordion-icon text-[--text-secondary] text-sm flex-shrink-0"></i>
+                        </button>
+                        <div class="accordion-content px-5">
+                            <div class="pb-4 text-[--text-secondary] leading-relaxed">
+                                No problem. Security can manually search for the guest by name or email in the Scanner app. As long as they're on the approved list, they can be checked in manually. Guests can also log into PASSCODE from any device to redisplay their QR code.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-[--bg-card] border border-[--border] rounded-xl overflow-hidden" data-keywords="search name manual checkin no scan">
+                        <button class="accordion-button w-full px-5 py-4 flex items-center justify-between text-left hover:bg-[--bg-secondary] transition">
+                            <span class="font-medium pr-4">Can I search by name instead of scanning?</span>
+                            <i class="fa-solid fa-chevron-down accordion-icon text-[--text-secondary] text-sm flex-shrink-0"></i>
+                        </button>
+                        <div class="accordion-content px-5">
+                            <div class="pb-4 text-[--text-secondary] leading-relaxed">
+                                Yes. In the Scanner app, tap "Search Guest" and enter their name or email. This is useful for backup when a guest's phone battery is dead or for quickly checking VIP lists. All searches are logged for security audit purposes.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-[--bg-card] border border-[--border] rounded-xl overflow-hidden" data-keywords="security see scan what information details">
+                        <button class="accordion-button w-full px-5 py-4 flex items-center justify-between text-left hover:bg-[--bg-secondary] transition">
+                            <span class="font-medium pr-4">What does security see when they scan me?</span>
+                            <i class="fa-solid fa-chevron-down accordion-icon text-[--text-secondary] text-sm flex-shrink-0"></i>
+                        </button>
+                        <div class="accordion-content px-5">
+                            <div class="pb-4 text-[--text-secondary] leading-relaxed">
+                                Security sees your name, profile photo, invitation status for the current event, and any notes added by the host like "VIP" or "All Access". They do not see your email, phone number, or other personal data unless you've explicitly shared it for this event.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Office Check-ins -->
+            <div class="faq-category" data-category="Office Check-ins">
+                <h2 class="category-title flex items-center gap-3 text-xl font-semibold mb-4">
+                    <div class="w-10 h-10 rounded-lg bg-[--accent-light] flex items-center justify-center">
+                        <i class="fa-solid fa-building text-[--accent]"></i>
+                    </div>
+                    Office Check-ins
+                </h2>
+                <div class="space-y-3">
+                    <div class="faq-item bg-[--bg-card] border border-[--border] rounded-xl overflow-hidden" data-keywords="office daily access checkin workplace">
+                        <button class="accordion-button w-full px-5 py-4 flex items-center justify-between text-left hover:bg-[--bg-secondary] transition">
+                            <span class="font-medium pr-4">How do I use PASSCODE for daily office access?</span>
+                            <i class="fa-solid fa-chevron-down accordion-icon text-[--text-secondary] text-sm flex-shrink-0"></i>
+                        </button>
+                        <div class="accordion-content px-5">
+                            <div class="pb-4 text-[--text-secondary] leading-relaxed">
+                                If your company uses PASSCODE for office access, your admin will add you to the "Office Access" list. Simply scan your QR code at the front desk or kiosk tablet each day. Your check-in time is recorded automatically. Some offices also support auto-check-in via Bluetooth when you enter the building.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-[--bg-card] border border-[--border] rounded-xl overflow-hidden" data-keywords="export logs checkin data download csv">
+                        <button class="accordion-button w-full px-5 py-4 flex items-center justify-between text-left hover:bg-[--bg-secondary] transition">
+                            <span class="font-medium pr-4">Can I export check-in logs?</span>
+                            <i class="fa-solid fa-chevron-down accordion-icon text-[--text-secondary] text-sm flex-shrink-0"></i>
+                        </button>
+                        <div class="accordion-content px-5">
+                            <div class="pb-4 text-[--text-secondary] leading-relaxed">
+                                Yes. Event hosts and office admins can export full check-in logs as CSV from the event dashboard. Click "Analytics" > "Export Logs" and select your date range. Logs include guest name, check-in time, and status. Regular users cannot export data for privacy reasons.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account & Security -->
+            <div class="faq-category" data-category="Account & Security">
+                <h2 class="category-title flex items-center gap-3 text-xl font-semibold mb-4">
+                    <div class="w-10 h-10 rounded-lg bg-[--accent-light] flex items-center justify-center">
+                        <i class="fa-solid fa-shield-halved text-[--accent]"></i>
+                    </div>
+                    Account & Security
+                </h2>
+                <div class="space-y-3">
+                    <div class="faq-item bg-[--bg-card] border border-[--border] rounded-xl overflow-hidden" data-keywords="assign security staff access permissions">
+                        <button class="accordion-button w-full px-5 py-4 flex items-center justify-between text-left hover:bg-[--bg-secondary] transition">
+                            <span class="font-medium pr-4">How do I assign someone as event security?</span>
+                            <i class="fa-solid fa-chevron-down accordion-icon text-[--text-secondary] text-sm flex-shrink-0"></i>
+                        </button>
+                        <div class="accordion-content px-5">
+                            <div class="pb-4 text-[--text-secondary] leading-relaxed">
+                                In your event settings, go to "Team Access" and enter the email of any PASSCODE user. Assign them the "Security" role. They'll instantly get access to the Scanner view for your event and can check guests in. You can revoke this access at any time.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-[--bg-card] border border-[--border] rounded-xl overflow-hidden" data-keywords="data safe privacy encryption secure">
+                        <button class="accordion-button w-full px-5 py-4 flex items-center justify-between text-left hover:bg-[--bg-secondary] transition">
+                            <span class="font-medium pr-4">Is my data safe?</span>
+                            <i class="fa-solid fa-chevron-down accordion-icon text-[--text-secondary] text-sm flex-shrink-0"></i>
+                        </button>
+                        <div class="accordion-content px-5">
+                            <div class="pb-4 text-[--text-secondary] leading-relaxed">
+                                Yes. All data is encrypted in transit and at rest using industry-standard AES-256. We never sell your data. QR codes contain a unique token, not your personal information. You control what data is visible to event hosts. Read our <a href="Privacy-Policy.html" class="text-[--accent] hover:underline">Privacy Policy</a> for full details.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item bg-[--bg-card] border border-[--border] rounded-xl overflow-hidden" data-keywords="delete account remove data gdpr">
+                        <button class="accordion-button w-full px-5 py-4 flex items-center justify-between text-left hover:bg-[--bg-secondary] transition">
+                            <span class="font-medium pr-4">How do I delete my account?</span>
+                            <i class="fa-solid fa-chevron-down accordion-icon text-[--text-secondary] text-sm flex-shrink-0"></i>
+                        </button>
+                        <div class="accordion-content px-5">
+                            <div class="pb-4 text-[--text-secondary] leading-relaxed">
+                                Go to Settings > Account > Delete Account. This permanently removes your profile, QR code, and event history. Anonymized check-in logs may be retained by event hosts for audit purposes. If you need data exported before deletion, please <a href="mailto:passcode.glife@gmail.com" class="text-[--accent] hover:underline">contact us</a> first.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Still Need Help Section -->
+    <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        <div class="bg-gradient-to-br from-[--bg-card] to-[--bg-secondary] border border-[--border] rounded-2xl p-8 sm:p-10 text-center">
+            <div class="w-14 h-14 rounded-xl bg-[--accent-light] flex items-center justify-center mx-auto mb-5">
+                <i class="fa-solid fa-headset text-[--accent] text-2xl"></i>
+            </div>
+            <h3 class="text-2xl font-semibold mb-3">Still need help?</h3>
+            <p class="text-[--text-secondary] mb-6 max-w-md mx-auto">
+                Our team is here to help you with invites, scanning, or anything else PASSCODE related.
+            </p>
+            <a href="mailto:passcode.glife@gmail.com" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg btn-primary text-white font-medium">
+                <i class="fa-solid fa-envelope"></i>
+                Contact Support
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-[--border] bg-[--bg-secondary]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-8 mb-8">
+                <div class="col-span-2 md:col-span-1">
+                    <a href="index.html" class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 rounded-lg bg-[--accent] flex items-center justify-center">
+                            <i class="fa-solid fa-qrcode text-white text-sm"></i>
+                        </div>
+                        <span class="text-xl font-semibold">PASSCODE</span>
+                    </a>
+                    <p class="text-sm text-[--text-secondary]">Invite-only QR access for events and offices.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-3 text-sm">Product</h4>
+                    <ul class="space-y-2 text-sm text-[--text-secondary]">
+                        <li><a href="Features.html" class="hover:text-white transition">Features</a></li>
+                        <li><a href="Pricing.html" class="hover:text-white transition">Pricing</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-3 text-sm">Company</h4>
+                    <ul class="space-y-2 text-sm text-[--text-secondary]">
+                        <li><a href="About.html" class="hover:text-white transition">About</a></li>
+                        <li><a href="Contact.html" class="hover:text-white transition">Contact</a></li>
+                           </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-3 text-sm">Resources</h4>
+                    <ul class="space-y-2 text-sm text-[--text-secondary]">
+                        <li><a href="Help & FAQ.html" class="hover:text-white transition">Help & FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-3 text-sm">Legal</h4>
+                    <ul class="space-y-2 text-sm text-[--text-secondary]">
+                        <li><a href="Privacy-Policy.html" class="hover:text-white transition">Privacy</a></li>
+                        <li><a href="Terms.html" class="hover:text-white transition">Terms</a></li>
+                        <li><a href="Cookie-Policy.html" class="hover:text-white transition">Cookies</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-[--border] flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-sm text-[--text-secondary]">© 2026 PASSCODE. All rights reserved.</p>
+                <div class="flex items-center gap-4">
+                    <a href="https://x.com/glife_nig" class="text-[--text-secondary] hover:text-white transition"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="https://www.facebook.com/profile.php?id=61581327230965" class="text-[--text-secondary] hover:text-white transition"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="https://www.instagram.com/glife.nig/" class="text-[--text-secondary] hover:text-white transition"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Accordion functionality
+            const accordionButtons = document.querySelectorAll('.accordion-button');
+            
+            accordionButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const content = this.nextElementSibling;
+                    const isActive = this.classList.contains('active');
+                    
+                    // Close all other accordions in same category
+                    const category = this.closest('.faq-category');
+                    category.querySelectorAll('.accordion-button').forEach(btn => {
+                        if (btn !== this) {
+                            btn.classList.remove('active');
+                            btn.nextElementSibling.classList.remove('active');
+                        }
+                    });
+                    
+                    // Toggle current
+                    this.classList.toggle('active');
+                    content.classList.toggle('active');
+                });
+            });
+            
+            // Search functionality
+            const searchInput = document.getElementById('searchInput');
+            const faqItems = document.querySelectorAll('.faq-item');
+            const categories = document.querySelectorAll('.faq-category');
+            const noResults = document.getElementById('noResults');
+            const categoryTitles = document.querySelectorAll('.category-title');
+            
+            searchInput.addEventListener('input', function(e) {
+                const query = e.target.value.toLowerCase().trim();
+                let hasResults = false;
+                
+                if (query === '') {
+                    // Reset all
+                    faqItems.forEach(item => {
+                        item.classList.remove('hidden');
+                        removeHighlight(item);
+                        // Close all accordions
+                        const btn = item.querySelector('.accordion-button');
+                        const content = item.querySelector('.accordion-content');
+                        btn.classList.remove('active');
+                        content.classList.remove('active');
+                    });
+                    categories.forEach(cat => cat.classList.remove('hidden'));
+                    categoryTitles.forEach(title => title.classList.remove('hidden'));
+                    noResults.classList.add('hidden');
+                    return;
+                }
+                
+                // Search through items
+                categories.forEach(category => {
+                    let categoryHasResults = false;
+                    
+                    category.querySelectorAll('.faq-item').forEach(item => {
+                        const question = item.querySelector('.accordion-button span').textContent.toLowerCase();
+                        const answer = item.querySelector('.accordion-content div').textContent.toLowerCase();
+                        const keywords = item.getAttribute('data-keywords').toLowerCase();
+                        
+                        if (question.includes(query) || answer.includes(query) || keywords.includes(query)) {
+                            item.classList.remove('hidden');
+                            highlightMatch(item, query);
+                            categoryHasResults = true;
+                            hasResults = true;
+                            // Auto-expand matching items
+                            const btn = item.querySelector('.accordion-button');
+                            const content = item.querySelector('.accordion-content');
+                            btn.classList.add('active');
+                            content.classList.add('active');
+                        } else {
+                            item.classList.add('hidden');
+                            removeHighlight(item);
+                        }
+                    });
+                    
+                    // Hide category if no results
+                    if (categoryHasResults) {
+                        category.classList.remove('hidden');
+                    } else {
+                        category.classList.add('hidden');
+                    }
+                });
+                
+                noResults.classList.toggle('hidden', hasResults);
+            });
+            
+            function highlightMatch(item, query) {
+                const question = item.querySelector('.accordion-button span');
+                const answer = item.querySelector('.accordion-content div');
+                
+                [question, answer].forEach(el => {
+                    const text = el.textContent;
+                    const regex = new RegExp(`(${query})`, 'gi');
+                    if (regex.test(text)) {
+                        const originalText = el.getAttribute('data-original') || el.textContent;
+                        if (!el.getAttribute('data-original')) {
+                            el.setAttribute('data-original', originalText);
+                        }
+                        el.innerHTML = originalText.replace(regex, '<span class="search-highlight">$1</span>');
+                    }
+                });
+            }
+            
+            function removeHighlight(item) {
+                const question = item.querySelector('.accordion-button span');
+                const answer = item.querySelector('.accordion-content div');
+                
+                [question, answer].forEach(el => {
+                    const original = el.getAttribute('data-original');
+                    if (original) {
+                        el.textContent = original;
+                        el.removeAttribute('data-original');
+                    }
+                });
+            }
+            
+            // Mobile nav toggle if needed
+            const navToggle = document.createElement('button');
+            navToggle.className = 'md:hidden p-2';
+            navToggle.innerHTML = '<i class="fa-solid fa-bars text-[--text-secondary]"></i>';
+        });
+    </script>
+<script>(function(){document.addEventListener("click",function(e){var a=e.target.closest("[data-product-id]");if(!a)return;e.preventDefault();var pid=a.getAttribute("data-product-id");if(pid)parent.postMessage({type:"ecto-artifact-link-click",productId:pid},"*")})})();</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5732490840250273"
+     crossorigin="anonymous"></script>
+    
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5732490840250273"
+     crossorigin="anonymous"></script>
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-format="fluid"
+     data-ad-layout-key="-fg-f+2h-5z+6n"
+     data-ad-client="ca-pub-5732490840250273"
+     data-ad-slot="6953151653"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+
+</body>
+</html>

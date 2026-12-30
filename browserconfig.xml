@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<browserconfig>
+  <msapplication>
+    <tile>
+      <square70x70logo src="/logo.png"/>
+      <square150x150logo src="/logo.png"/>
+      <square310x310logo src="/logo.png"/>
+      <TileColor>#1a1a1a</TileColor>
+    </tile>
+    <notification>
+      <polling-uri src="https://passcod.vercel.app/"/>
+      <polling-uri-count>2</polling-uri-count>
+      <frequency>30</frequency>
+      <cycle>1</cycle>
+    </notification>
+  </msapplication>
+</browserconfig>

@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PASSCODE | Features</title>
+<meta name="msvalidate.01" content="95DBC10104F5B2FDA796940480D17D81" />
+<!-- Character Encoding & Viewport -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Theme & Browser Configuration -->
+<meta name="theme-color" content="#1a1a1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<!-- Web App Manifest -->
+<link rel="manifest" href="site.webmanifest">
+
+<!-- Favicons -->
+<link rel="icon" href="/logo.png" type="image/png">
+<link rel="apple-touch-icon" href="/logo.png">
+
+<!-- Windows Configuration -->
+<meta name="msapplication-config" content="/browserconfig.xml">
+
+<!-- Preconnect to External Resources -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="dns-prefetch" href="https://www.google-analytics.com">
+
+<!-- Alternative Links -->
+<link rel="alternate" hreflang="en" href="https://passcod.vercel.app/">
+<meta name="robots" content="noindex, follow">
+    <meta name="author" content="PASSCODE">
+    <link rel="canonical" href="https://passcod.vercel.app/404-Page.html">
+    
+    <!-- Theme & Branding -->
+    <meta name="theme-color" content="#1a1a1a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    
+    <!-- Favicons -->
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="apple-touch-icon" href="logo.png">
+    
+    <!-- Open Graph -->
+    <meta property="og:description" content="The page you're looking for doesn't exist. Return to PASSCODE homepage.">
+    <meta property="og:image" content="https://passcod.vercel.app/logo.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="PASSCODE">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Page Not Found - PASSCODE">
+    <meta name="twitter:description" content="The page you're looking for doesn't exist.">
+    <meta name="twitter:image" content="https://passcod.vercel.app/logo.png">
+<meta name="google-adsense-account" content="ca-pub-5732490840250273">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: #0b0618;
+            color: #e2e8f0;
+        }
+        
+        .gradient-bg {
+            background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(120, 68, 255, 0.3), transparent),
+                        radial-gradient(ellipse 60% 40% at 80% 60%, rgba(99, 102, 241, 0.2), transparent);
+        }
+        
+        .card-glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .card-glass:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(139, 92, 246, 0.4);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -10px rgba(139, 92, 246, 0.3);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #c084fc 0%, #8b5cf6 50%, #6366f1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px -10px rgba(139, 92, 246, 0.6);
+        }
+        
+        .icon-gradient {
+            background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+        }
+        
+        .glow {
+            box-shadow: 0 0 80px -10px rgba(139, 92, 246, 0.5);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+            opacity: 0;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+        .delay-6 { animation-delay: 0.6s; }
+        
+        .step-line {
+            background: linear-gradient(90deg, transparent, #8b5cf6, transparent);
+        }
+        
+        @media (min-width: 768px) {
+            .step-line {
+                background: linear-gradient(180deg, transparent, #8b5cf6, transparent);
+            }
+        }
+        
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .mobile-menu.active {
+            max-height: 400px;
+        }
+        
+        .qr-scanner {
+            animation: scan 2s ease-in-out infinite;
+        }
+        
+        @keyframes scan {
+            0%, 100% { transform: translateY(0); opacity: 1; }
+            50% { transform: translateY(100%); opacity: 0.3; }
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Navigation -->
+    <nav class="fixed w-full top-0 z-50 border-b border-white/5 backdrop-blur-xl bg-[#0b0618]/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center space-x-2 group">
+                    <div class="w-9 h-9 md:w-10 md:h-10 rounded-lg icon-gradient flex items-center justify-center glow">
+                        <i class="fas fa-fingerprint text-white text-lg md:text-xl"></i>
+                    </div>
+                    <span class="text-xl md:text-2xl font-bold tracking-tight">PASSCODE</span>
+                </a>
+                
+                <!-- Desktop Nav -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-slate-300 hover:text-white transition-colors">Home</a>
+                    <a href="About.html" class="text-slate-300 hover:text-white transition-colors">About</a>
+                    <a href="Features.html" class="text-white font-medium">Features</a>
+                    <a href="Pricing.html" class="text-slate-300 hover:text-white transition-colors">Pricing</a>
+                    <a href="Contact.html" class="text-slate-300 hover:text-white transition-colors">Contact</a>
+                </div>
+                
+                <!-- CTA Button Desktop -->
+                <div class="hidden md:block">
+                    <a href="dashboard.html">
+                        <button class="btn-primary px-6 py-2.5 rounded-lg font-medium text-white text-sm">
+                        Request Invite
+                    </button>
+                    </a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden text-white focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="mobile-menu md:hidden pb-4">
+                <div class="flex flex-col space-y-4 pt-4">
+                    <a href="index.html" class="text-slate-300 hover:text-white transition-colors">Home</a>
+                    <a href="About.html" class="text-slate-300 hover:text-white transition-colors">About</a>
+                    <a href="Features.html" class="text-white font-medium">Features</a>
+                    <a href="Pricing.html" class="text-slate-300 hover:text-white transition-colors">Pricing</a>
+                    <a href="Contact.html" class="text-slate-300 hover:text-white transition-colors">Contact</a>
+                    <a href="dashboard.html"><button class="btn-primary px-6 py-3 rounded-lg font-medium text-white text-sm w-full mt-2">
+                        Request Invite
+                    </button></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="gradient-bg pt-32 md:pt-40 pb-20 md:pb-28 px-4">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="inline-flex items-center space-x-2 bg-white/5 border border-white/10 rounded-full px-4 py-2 mb-6 fade-in">
+                <i class="fas fa-lock text-violet-400 text-sm"></i>
+                <span class="text-sm text-slate-300">Invite-only access management</span>
+            </div>
+            
+            <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold mb-6 leading-tight fade-in delay-1">
+                Features That Keep <br class="hidden sm:block">
+                <span class="text-gradient">Access Intentional</span>
+            </h1>
+            
+            <p class="text-lg md:text-xl text-slate-400 max-w-3xl mx-auto mb-10 fade-in delay-2">
+                Every account gets a unique QR identity. Build invite lists in seconds. Verify anyone instantly at the door. 
+                PASSCODE makes access secure, seamless, and completely under your control.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 fade-in delay-3">
+                <a href="dashboard.html">
+                    <button class="btn-primary px-8 py-4 rounded-xl font-semibold text-white w-full sm:w-auto">
+                    Request Invite
+                </button>
+                </a>
+                <a href="socialy"><button class="px-8 py-4 rounded-xl font-semibold text-white border border-white/10 hover:bg-white/5 transition-all w-full sm:w-auto">
+                    <i class="fas fa-play-circle mr-2"></i>Watch Demo
+                </button></a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Main Features Grid -->
+    <section class="py-20 md:py-28 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">Built for <span class="text-gradient">Zero-Friction Security</span></h2>
+                <p class="text-slate-400 text-lg max-w-2xl mx-auto">From exclusive events to daily office check-ins, every feature is designed to eliminate fraud and streamline verification.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                <!-- Feature 1 -->
+                <div class="card-glass rounded-2xl p-6 md:p-8 fade-in">
+                    <div class="w-14 h-14 rounded-xl icon-gradient flex items-center justify-center mb-6">
+                        <i class="fas fa-qrcode text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Unique QR Identity</h3>
+                    <p class="text-slate-400 leading-relaxed">Auto-assigned QR on signup. Each code is cryptographically unique — no duplicates, no screenshot fraud, no sharing.</p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="card-glass rounded-2xl p-6 md:p-8 fade-in delay-1">
+                    <div class="w-14 h-14 rounded-xl icon-gradient flex items-center justify-center mb-6">
+                        <i class="fas fa-list-check text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Event List Builder</h3>
+                    <p class="text-slate-400 leading-relaxed">Add emails to create secure lists in seconds. Auto-sends in-app notification invites with embedded access credentials.</p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="card-glass rounded-2xl p-6 md:p-8 fade-in delay-2">
+                    <div class="w-14 h-14 rounded-xl icon-gradient flex items-center justify-center mb-6">
+                        <i class="fas fa-bolt text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Instant Scan Verify</h3>
+                    <p class="text-slate-400 leading-relaxed">Security scans QR or searches name. See full user details, invite status, and photo verification in under 2 seconds.</p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="card-glass rounded-2xl p-6 md:p-8 fade-in delay-3">
+                    <div class="w-14 h-14 rounded-xl icon-gradient flex items-center justify-center mb-6">
+                        <i class="fas fa-user-shield text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Delegate Security</h3>
+                    <p class="text-slate-400 leading-relaxed">Assign any user as event security with one tap. They can verify guests without needing admin access or extra logins.</p>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="card-glass rounded-2xl p-6 md:p-8 fade-in delay-4">
+                    <div class="w-14 h-14 rounded-xl icon-gradient flex items-center justify-center mb-6">
+                        <i class="fas fa-building text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Office Check-in Mode</h3>
+                    <p class="text-slate-400 leading-relaxed">Same system for daily workplace access. Replace sign-in sheets and keycards with secure, trackable QR check-ins.</p>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="card-glass rounded-2xl p-6 md:p-8 fade-in delay-5">
+                    <div class="w-14 h-14 rounded-xl icon-gradient flex items-center justify-center mb-6">
+                        <i class="fas fa-user-slash text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Revoke Access Anytime</h3>
+                    <p class="text-slate-400 leading-relaxed">Remove users from lists instantly. Their QR becomes invalid immediately. Control stays with the host, always.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- How It Works -->
+    <section class="py-20 md:py-28 px-4 bg-white/[0.02]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 md:mb-20">
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">How It <span class="text-gradient">Works</span></h2>
+                <p class="text-slate-400 text-lg max-w-2xl mx-auto">Three steps. Zero complications. Complete control.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 relative">
+                <!-- Step 1 -->
+                <div class="relative text-center fade-in">
+                    <div class="w-16 h-16 md:w-20 md:h-20 rounded-2xl icon-gradient flex items-center justify-center mx-auto mb-6 glow">
+                        <span class="text-2xl md:text-3xl font-bold text-white">1</span>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-bold mb-3">Create</h3>
+                    <p class="text-slate-400 leading-relaxed">Set up your event or office list. Add emails directly or import from CSV. Every account already has their secure QR.</p>
+                    
+                    <!-- Connector Line Mobile -->
+                    <div class="md:hidden w-0.5 h-12 step-line mx-auto my-6"></div>
+                </div>
+                
+                <!-- Connector Line Desktop -->
+                <div class="hidden md:block absolute top-10 left-1/3 w-1/3 h-0.5 step-line"></div>
+                
+                <!-- Step 2 -->
+                <div class="relative text-center fade-in delay-1">
+                    <div class="w-16 h-16 md:w-20 md:h-20 rounded-2xl icon-gradient flex items-center justify-center mx-auto mb-6 glow">
+                        <span class="text-2xl md:text-3xl font-bold text-white">2</span>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-bold mb-3">Invite</h3>
+                    <p class="text-slate-400 leading-relaxed">PASSCODE automatically notifies each user in-app. Their access is tied to their QR identity — no links to forward or lose.</p>
+                    
+                    <!-- Connector Line Mobile -->
+                    <div class="md:hidden w-0.5 h-12 step-line mx-auto my-6"></div>
+                </div>
+                
+                <!-- Connector Line Desktop -->
+                <div class="hidden md:block absolute top-10 right-1/3 w-1/3 h-0.5 step-line"></div>
+                
+                <!-- Step 3 -->
+                <div class="relative text-center fade-in delay-2">
+                    <div class="w-16 h-16 md:w-20 md:h-20 rounded-2xl icon-gradient flex items-center justify-center mx-auto mb-6 glow">
+                        <i class="fas fa-expand text-white text-2xl md:text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-bold mb-3">Verify</h3>
+                    <p class="text-slate-400 leading-relaxed">Security scans the QR or searches by name. Instant green or red. User photo, role, and event details appear immediately.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Use Cases -->
+    <section class="py-20 md:py-28 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">Where <span class="text-gradient">PASSCODE</span> Excels</h2>
+                <p class="text-slate-400 text-lg max-w-2xl mx-auto">Trusted by operators who can't afford access mistakes.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Use Case 1 -->
+                <div class="card-glass rounded-2xl p-6 text-center fade-in">
+                    <div class="w-12 h-12 rounded-xl bg-violet-500/10 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-champagne-glasses text-violet-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Events</h3>
+                    <p class="text-slate-400 text-sm">Concerts, launches, private parties. Eliminate gate-crashers and fake lists completely.</p>
+                </div>
+                
+                <!-- Use Case 2 -->
+                <div class="card-glass rounded-2xl p-6 text-center fade-in delay-1">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-500/10 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-desktop text-indigo-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Offices</h3>
+                    <p class="text-slate-400 text-sm">Daily employee check-ins, visitor management, and secure facility access logs.</p>
+                </div>
+                
+                <!-- Use Case 3 -->
+                <div class="card-glass rounded-2xl p-6 text-center fade-in delay-2">
+                    <div class="w-12 h-12 rounded-xl bg-violet-500/10 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-martini-glass-citrus text-violet-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Private Clubs</h3>
+                    <p class="text-slate-400 text-sm">Members-only access with guest privileges. Track entries without awkward confrontations.</p>
+                </div>
+                
+                <!-- Use Case 4 -->
+                <div class="card-glass rounded-2xl p-6 text-center fade-in delay-3">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-500/10 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-users text-indigo-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">Conferences</h3>
+                    <p class="text-slate-400 text-sm">Speaker, VIP, and attendee tiers. Delegate door staff without sharing sensitive lists.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="py-20 md:py-28 px-4">
+        <div class="max-w-5xl mx-auto">
+            <div class="card-glass rounded-3xl p-8 md:p-16 text-center relative overflow-hidden">
+                <!-- Background Glow -->
+                <div class="absolute inset-0 bg-gradient-to-br from-violet-600/20 via-transparent to-indigo-600/20"></div>
+                
+                <div class="relative z-10">
+                    <div class="w-16 h-16 rounded-2xl icon-gradient flex items-center justify-center mx-auto mb-6 glow">
+                        <i class="fas fa-shield-halved text-white text-2xl"></i>
+                    </div>
+                    
+                    <h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold mb-4">
+                        Ready to make <span class="text-gradient">gate-crashing impossible?</span>
+                    </h2>
+                    
+                    <p class="text-slate-400 text-lg md:text-xl mb-8 max-w-2xl mx-auto">
+                        PASSCODE is invite-only. Join the waitlist and we'll notify you when access opens for your organization.
+                    </p>
+                    
+                    <form action="https://formsubmit.co/passcode.glife@gmail.com" method="POST">
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto">
+                        <input type="email" placeholder="Enter your work email" class="w-full px-6 py-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-violet-500 transition-colors">
+                        <button type="submit" class="btn-primary px-8 py-4 rounded-xl font-semibold text-white w-full sm:w-auto whitespace-nowrap">
+                            Request Invite
+                        </button>
+                    </div>
+                    </form>
+                    
+                    <p class="text-slate-500 text-sm mt-6">Currently onboarding teams from Series A+ companies and 500+ person events.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-12 md:py-16 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-8 mb-12">
+                <!-- Logo Column -->
+                <div class="col-span-2 md:col-span-2">
+                    <a href="index.html" class="flex items-center space-x-2 mb-4">
+                        <div class="w-9 h-9 rounded-lg icon-gradient flex items-center justify-center">
+                            <i class="fas fa-fingerprint text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold">PASSCODE</span>
+                    </a>
+                    <p class="text-slate-400 text-sm max-w-xs">Invite-only access management. Secure events and offices with QR-based identity verification.</p>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="https://x.com/glife_nig" class="w-10 h-10 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors">
+                            <i class="fab fa-twitter text-slate-400"></i>
+                        </a>
+                        <a href="https://www.facebook.com/profile.php?id=61581327230965" class="w-10 h-10 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors">
+                            <i class="fab fa-facebook text-slate-400"></i>
+                        </a>
+                        <a href="https://www.instagram.com/glife.nig/" class="w-10 h-10 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors">
+                            <i class="fab fa-instagram text-slate-400"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Links -->
+                <div>
+                    <h4 class="font-semibold mb-4 text-sm">Product</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="Features.html" class="text-slate-400 hover:text-white transition-colors">Features</a></li>
+                        <li><a href="Pricing.html" class="text-slate-400 hover:text-white transition-colors">Pricing</a>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4 text-sm">Company</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="About.html" class="text-slate-400 hover:text-white transition-colors">About</a></li>
+                        <li><a href="Contact.html" class="text-slate-400 hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4 text-sm">Legal</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="Privacy-Policy.html" class="text-slate-400 hover:text-white transition-colors">Privacy</a></li>
+                        <li><a href="Terms.html" class="text-slate-400 hover:text-white transition-colors">Terms</a></li>
+                        <li><a href="Cookie-Policy.html" class="text-slate-400 hover:text-white transition-colors">Cookies</a></li>
+                        <li><a href="Help & FAQ.html" class="text-slate-400 hover:text-white transition-colors">Help</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                <p class="text-slate-500 text-sm">© 2026 PASSCODE. All rights reserved.</p>
+                <p class="text-slate-500 text-sm">Built for teams that take access seriously.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = mobileMenuBtn.querySelector('i');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            if (mobileMenu.classList.contains('active')) {
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            } else {
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            }
+        });
+        
+        // Close mobile menu on link click
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            });
+        });
+        
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.fade-in').forEach(el => {
+            el.style.animationPlayState = 'paused';
+            observer.observe(el);
+        });
+    </script>
+<script>(function(){document.addEventListener("click",function(e){var a=e.target.closest("[data-product-id]");if(!a)return;e.preventDefault();var pid=a.getAttribute("data-product-id");if(pid)parent.postMessage({type:"ecto-artifact-link-click",productId:pid},"*")})})();</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5732490840250273"
+     crossorigin="anonymous"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5732490840250273"
+     crossorigin="anonymous"></script>
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-format="fluid"
+     data-ad-layout-key="-fg-f+2h-5z+6n"
+     data-ad-client="ca-pub-5732490840250273"
+     data-ad-slot="6953151653"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+</body>
+</html>

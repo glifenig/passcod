@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - PASSCODE</title>
+<meta name="msvalidate.01" content="95DBC10104F5B2FDA796940480D17D81" />
+<!-- Character Encoding & Viewport -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Theme & Browser Configuration -->
+<meta name="theme-color" content="#1a1a1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<!-- Web App Manifest -->
+<link rel="manifest" href="site.webmanifest">
+
+<!-- Favicons -->
+<link rel="icon" href="/logo.png" type="image/png">
+<link rel="apple-touch-icon" href="/logo.png">
+
+<!-- Windows Configuration -->
+<meta name="msapplication-config" content="/browserconfig.xml">
+
+<!-- Preconnect to External Resources -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="dns-prefetch" href="https://www.google-analytics.com">
+
+<!-- Alternative Links -->
+<link rel="alternate" hreflang="en" href="https://passcod.vercel.app/">
+<meta name="robots" content="noindex, follow">
+    <meta name="author" content="PASSCODE">
+    <link rel="canonical" href="https://passcod.vercel.app/404-Page.html">
+    
+    <!-- Theme & Branding -->
+    <meta name="theme-color" content="#1a1a1a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    
+    <!-- Favicons -->
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="apple-touch-icon" href="logo.png">
+    
+    <!-- Open Graph -->
+    <meta property="og:description" content="The page you're looking for doesn't exist. Return to PASSCODE homepage.">
+    <meta property="og:image" content="https://passcod.vercel.app/logo.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="PASSCODE">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Page Not Found - PASSCODE">
+    <meta name="twitter:description" content="The page you're looking for doesn't exist.">
+    <meta name="twitter:image" content="https://passcod.vercel.app/logo.png">
+<meta name="google-adsense-account" content="ca-pub-5732490840250273">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+    :root {
+        --brand: #6C5CE7;
+        --brand-hover: #5a4bd1;
+        --bg-primary: #0a0a0f;
+        --bg-secondary: #11111a;
+        --bg-card: #16161f;
+        --text-primary: #f5f5f7;
+        --text-secondary: #a1a1aa;
+        --border: #27272a;
+    }
+    
+    * {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    
+    body {
+        background: var(--bg-primary);
+        color: var(--text-primary);
+        overflow-x: hidden;
+    }
+    
+    .gradient-text {
+        background: linear-gradient(135deg, #6C5CE7 0%, #8b7cf7 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    .gradient-bg {
+        background: linear-gradient(135deg, rgba(108, 92, 231, 0.15) 0%, rgba(139, 124, 247, 0.05) 100%);
+    }
+    
+    .glass {
+        background: rgba(22, 22, 31, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    
+    .input-focus {
+        transition: all 0.2s ease;
+    }
+    
+    .input-focus:focus {
+        outline: none;
+        border-color: var(--brand);
+        box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.15);
+        background: rgba(108, 92, 231, 0.05);
+    }
+    
+    .btn-primary {
+        background: var(--brand);
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 14px 0 rgba(108, 92, 231, 0.25);
+    }
+    
+    .btn-primary:hover {
+        background: var(--brand-hover);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 20px 0 rgba(108, 92, 231, 0.35);
+    }
+    
+    .btn-primary:active {
+        transform: translateY(0);
+    }
+    
+    .nav-link {
+        position: relative;
+        transition: color 0.2s ease;
+    }
+    
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--brand);
+        transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after,
+    .nav-link.active::after {
+        width: 100%;
+    }
+    
+    .faq-item {
+        transition: all 0.3s ease;
+    }
+    
+    .faq-item[open] summary {
+        color: var(--brand);
+    }
+    
+    .mobile-menu {
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+    }
+    
+    .mobile-menu.open {
+        transform: translateX(0);
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .fade-in {
+        animation: fadeIn 0.4s ease forwards;
+    }
+    
+    .form-error {
+        font-size: 0.875rem;
+        color: #f87171;
+        margin-top: 0.375rem;
+        display: none;
+    }
+    
+    .form-error.show {
+        display: block;
+    }
+    
+    .gradient-border {
+        position: relative;
+        background: var(--bg-card);
+        border-radius: 1rem;
+    }
+    
+    .gradient-border::before {
+        content: '';
+        position: absolute;
+        inset: -1px;
+        border-radius: 1rem;
+        padding: 1px;
+        background: linear-gradient(135deg, rgba(108, 92, 231, 0.5), rgba(139, 124, 247, 0.2));
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    
+    .gradient-border:hover::before {
+        opacity: 1;
+    }
+</style>
+</head>
+<body class="antialiased">
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 glass">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <div class="flex items-center gap-8">
+                    <a href="index.html" class="flex items-center gap-2.5 group">
+                        <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background: linear-gradient(135deg, #6C5CE7 0%, #8b7cf7 100%);">
+                            <i class="fa-solid fa-qrcode text-white text-lg"></i>
+                        </div>
+                        <span class="text-xl font-bold tracking-tight">PASSCODE</span>
+                    </a>
+                    <div class="hidden md:flex items-center gap-8">
+                        <a href="index.html" class="nav-link text-sm font-medium text-zinc-400 hover:text-white">Home</a>
+                        <a href="About.html" class="nav-link text-sm font-medium text-zinc-400 hover:text-white">About</a>
+                        <a href="Features.html" class="nav-link text-sm font-medium text-zinc-400 hover:text-white">Features</a>
+                        <a href="Pricing.html" class="nav-link text-sm font-medium text-zinc-400 hover:text-white">Pricing</a>
+                        <a href="Contact.html" class="nav-link active text-sm font-medium text-white">Contact</a>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="dashboard.html" class="hidden sm:block text-sm font-medium text-zinc-300 hover:text-white transition">Sign In</a>
+                    <a href="dashboard.html" class="hidden sm:block btn-primary text-sm font-medium text-white px-5 py-2.5 rounded-lg">
+                        Request Invite
+                    </a>
+                    <button id="mobile-menu-btn" class="md:hidden text-zinc-300 hover:text-white p-2">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu fixed inset-y-0 right-0 w-full max-w-sm bg-zinc-950 border-l border-zinc-800 md:hidden z-50">
+            <div class="flex items-center justify-between p-6 border-b border-zinc-800">
+                <span class="text-lg font-semibold">Menu</span>
+                <button id="close-menu-btn" class="text-zinc-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-2xl"></i>
+                </button>
+            </div>
+            <div class="flex flex-col p-6 gap-6">
+                <a href="index.html" class="text-zinc-300 hover:text-white font-medium">Home</a>
+                <a href="About.html" class="text-zinc-300 hover:text-white font-medium">About</a>
+                <a href="Features.html" class="text-zinc-300 hover:text-white font-medium">Features</a>
+                <a href="Pricing.html" class="text-zinc-300 hover:text-white font-medium">Pricing</a>
+                <a href="Contact.html" class="text-white font-medium">Contact</a>
+                <div class="pt-4 border-t border-zinc-800 flex flex-col gap-4">
+                    <a href="dashboard.html" class="text-center text-zinc-300 hover:text-white font-medium py-2.5">Sign In</a>
+                    <a href="dashboard.html" class="btn-primary text-center text-white font-medium px-5 py-3 rounded-lg">
+                        Request Invite
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-16 pb-12 md:pt-24 md:pb-16 overflow-hidden">
+        <div class="absolute inset-0 gradient-bg"></div>
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-[#6C5CE7] opacity-10 blur-[120px] rounded-full pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="max-w-3xl mx-auto text-center">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass mb-6">
+                    <i class="fa-solid fa-lock text-xs" style="color: #6C5CE7;"></i>
+                    <span class="text-xs font-medium text-zinc-300">Invite-only access control platform</span>
+                </div>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
+                    Get In <span class="gradient-text">Touch</span>
+                </h1>
+                <p class="text-lg md:text-xl text-zinc-400 leading-relaxed max-w-2xl mx-auto">
+                    PASSCODE is invite-only. Reach out if you run events, offices, or private spaces that need real access control.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-12 md:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-5 gap-8 lg:gap-12">
+                <!-- Contact Form -->
+                <div class="lg:col-span-3">
+                    <div class="glass rounded-2xl p-6 md:p-10">
+                        <h2 class="text-2xl md:text-3xl font-bold mb-2">Request Access</h2>
+                        <p class="text-zinc-400 mb-8">Tell us about your use case. We review every request personally.</p>
+                        
+                        <div id="success-message" class="hidden mb-6 p-4 rounded-lg bg-emerald-500/10 border border-emerald-500/20 fade-in">
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-emerald-500 text-xl mt-0.5"></i>
+                                <div>
+                                    <h3 class="font-semibold text-emerald-400 mb-1">Thanks! We'll review your use case and reach out.</h3>
+                                    <p class="text-sm text-zinc-400">We reply to qualified requests within 2 business days.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form action="https://formsubmit.co/passcode.glife@gmail.com" method="POST" class="space-y-5" novalidate>
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="name" class="block text-sm font-medium text-zinc-300 mb-2">
+                                        Name <span class="text-red-400">*</span>
+                                    </label>
+                                    <input 
+                                        type="text" 
+                                        id="name" 
+                                        name="name"
+                                        class="input-focus w-full px-4 py-3 rounded-lg bg-zinc-900/50 border border-zinc-800 text-white placeholder-zinc-500"
+                                        placeholder="Jordan Smith"
+                                        required
+                                    >
+                                    <span class="form-error" id="name-error">Please enter your name</span>
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-zinc-300 mb-2">
+                                        Email <span class="text-red-400">*</span>
+                                    </label>
+                                    <input 
+                                        type="email" 
+                                        id="email" 
+                                        name="email"
+                                        class="input-focus w-full px-4 py-3 rounded-lg bg-zinc-900/50 border border-zinc-800 text-white placeholder-zinc-500"
+                                        placeholder="you@company.com"
+                                        required
+                                    >
+                                    <span class="form-error" id="email-error">Please enter a valid email</span>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label for="company" class="block text-sm font-medium text-zinc-300 mb-2">
+                                    Company / Event Name <span class="text-red-400">*</span>
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="company" 
+                                    name="company"
+                                    class="input-focus w-full px-4 py-3 rounded-lg bg-zinc-900/50 border border-zinc-800 text-white placeholder-zinc-500"
+                                    placeholder="Acme Events"
+                                    required
+                                >
+                                <span class="form-error" id="company-error">Please enter your company or event name</span>
+                            </div>
+                            
+                            <div>
+                                <label for="use-case" class="block text-sm font-medium text-zinc-300 mb-2">
+                                    How do you plan to use PASSCODE? <span class="text-red-400">*</span>
+                                </label>
+                                <textarea 
+                                    id="use-case" 
+                                    name="use-case"
+                                    rows="5"
+                                    class="input-focus w-full px-4 py-3 rounded-lg bg-zinc-900/50 border border-zinc-800 text-white placeholder-zinc-500 resize-none"
+                                    placeholder="We manage a 500-person conference and need secure QR check-in with time-limited access for VIP areas..."
+                                    required
+                                ></textarea>
+                                <span class="form-error" id="usecase-error">Please describe your use case</span>
+                            </div>
+
+                            <div class="flex items-start gap-3 pt-2">
+                                <i class="fa-solid fa-shield-halved text-zinc-500 mt-1"></i>
+                                <p class="text-sm text-zinc-400">
+                                    We reply to qualified requests within 2 business days. No spam, ever.
+                                </p>
+                            </div>
+                            
+                            <button 
+                                type="submit" 
+                                class="btn-primary w-full text-white font-semibold py-3.5 px-6 rounded-lg flex items-center justify-center gap-2"
+                            >
+                                <span>Submit Request</span>
+                                <i class="fa-solid fa-arrow-right text-sm"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Direct Contact -->
+                    <div class="glass rounded-2xl p-6 md:p-8">
+                        <div class="w-12 h-12 rounded-xl gradient-bg flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-envelope text-xl" style="color: #6C5CE7;"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Direct Contact</h3>
+                        <p class="text-zinc-400 text-sm mb-5">For enterprise inquiries and partnerships</p>
+                        <div class="flex items-center gap-3 p-4 rounded-lg bg-zinc-900/50 border border-zinc-800">
+                            <span class="text-white font-medium flex-1" id="email-text">passcode.glife@gmail.com</span>
+                            <button 
+                                id="copy-email" 
+                                class="text-zinc-400 hover:text-white transition p-2 rounded-md hover:bg-zinc-800"
+                                title="Copy email"
+                            >
+                                <i class="fa-solid fa-copy text-sm"></i>
+                            </button>
+                        </div>
+                        <div class="mt-6 flex items-center gap-2 text-sm text-zinc-400">
+                            <i class="fa-solid fa-clock text-xs" style="color: #6C5CE7;"></i>
+                            <span>Response time: 2 business days</span>
+                        </div>
+                    </div>
+
+                    <!-- Why Contact Us -->
+                    <div class="glass rounded-2xl p-6 md:p-8">
+                        <h3 class="text-xl font-bold mb-5">Why contact us</h3>
+                        <div class="space-y-5">
+                            <div class="flex gap-4">
+                                <div class="w-10 h-10 rounded-lg gradient-bg flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-sliders text-sm" style="color: #6C5CE7;"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold mb-1">Custom access control</h4>
+                                    <p class="text-sm text-zinc-400">Time-based QR codes, multi-stage entry, and guest limits tailored to your space.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="w-10 h-10 rounded-lg gradient-bg flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-shield text-sm" style="color: #6C5CE7;"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold mb-1">Enterprise security needs</h4>
+                                    <p class="text-sm text-zinc-400">SOC 2 compliant infrastructure with audit logs and SSO support.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="w-10 h-10 rounded-lg gradient-bg flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-code text-sm" style="color: #6C5CE7;"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold mb-1">API / Integration requests</h4>
+                                    <p class="text-sm text-zinc-400">Connect PASSCODE to your CRM, Slack, or existing building systems.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-12 md:py-20 border-t border-zinc-900">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Common Questions</h2>
+                <p class="text-zinc-400">Quick answers before you reach out</p>
+            </div>
+            <div class="space-y-4">
+                <details class="faq-item glass rounded-xl p-6 group">
+                    <summary class="flex items-center justify-between cursor-pointer font-semibold list-none">
+                        <span>How do I get an invite to PASSCODE?</span>
+                        <i class="fa-solid fa-chevron-down text-zinc-500 group-open:rotate-180 transition-transform" style="color: #6C5CE7;"></i>
+                    </summary>
+                    <p class="mt-4 text-zinc-400 leading-relaxed">
+                        PASSCODE is invite-only to maintain security and service quality. Submit the form above with details about your event, venue, or office space. We review all applications manually and prioritize organizations with clear access control needs. Qualified teams receive onboarding within 2 business days.
+                    </p>
+                </details>
+                <details class="faq-item glass rounded-xl p-6 group">
+                    <summary class="flex items-center justify-between cursor-pointer font-semibold list-none">
+                        <span>Can I book a demo?</span>
+                        <i class="fa-solid fa-chevron-down text-zinc-500 group-open:rotate-180 transition-transform" style="color: #6C5CE7;"></i>
+                    </summary>
+                    <p class="mt-4 text-zinc-400 leading-relaxed">
+                        Yes. We offer 30-minute demos for qualified organizations. Mention “demo request” in your use case description or email passcode.glife@gmail.com directly. We’ll share a calendar link to book a time that works for your team.
+                    </p>
+                </details>
+                <details class="faq-item glass rounded-xl p-6 group">
+                    <summary class="flex items-center justify-between cursor-pointer font-semibold list-none">
+                        <span>Do you work with venues outside the US?</span>
+                        <i class="fa-solid fa-chevron-down text-zinc-500 group-open:rotate-180 transition-transform" style="color: #6C5CE7;"></i>
+                    </summary>
+                    <p class="mt-4 text-zinc-400 leading-relaxed">
+                        PASSCODE supports venues globally. Our infrastructure is distributed across US, EU, and APAC regions for low-latency QR verification. We’re GDPR compliant and can provide data residency options for enterprise plans. Include your location in your request.
+                    </p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-zinc-900 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-5 gap-8 mb-12">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background: linear-gradient(135deg, #6C5CE7 0%, #8b7cf7 100%);">
+                            <i class="fa-solid fa-qrcode text-white text-lg"></i>
+                        </div>
+                        <span class="text-xl font-bold">PASSCODE</span>
+                    </div>
+                    <p class="text-zinc-400 text-sm max-w-xs">
+                        Invite-only QR access control for events, offices, and private spaces.
+                    </p>
+                    <div class="flex gap-4 mt-6">
+                        <a href="https://x.com/glife_nig" class="w-10 h-10 rounded-lg bg-zinc-900 hover:bg-zinc-800 flex items-center justify-center text-zinc-400 hover:text-white transition">
+                            <i class="fa-brands fa-x-twitter"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/glife-nig-ltd-0a9773259?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="w-10 h-10 rounded-lg bg-zinc-900 hover:bg-zinc-800 flex items-center justify-center text-zinc-400 hover:text-white transition">
+                            <i class="fa-brands fa-linkedin"></i>
+                        </a>
+                        <a href="https://www.instagram.com/glife.nig/" class="w-10 h-10 rounded-lg bg-zinc-900 hover:bg-zinc-800 flex items-center justify-center text-zinc-400 hover:text-white transition">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                    </div>
+                <div>
+                    <h4 class="font-semibold mb-4 text-sm">Company</h4>
+                    <ul class="space-y-3">
+                        <li><a href="About.html" class="text-sm text-zinc-400 hover:text-white transition">About</a></li>
+                        <li><a href="Features.html" class="text-sm text-zinc-400 hover:text-white transition">Features</a></li>
+                        <li><a href="Pricing.html" class="text-sm text-zinc-400 hover:text-white transition">Pricing</a></li>
+                        <li><a href="Contact.html" class="text-sm text-zinc-400 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4 text-sm">Legal</h4>
+                    <ul class="space-y-3">
+                        <li><a href="Privacy-Policy.html" class="text-sm text-zinc-400 hover:text-white transition">Privacy</a></li>
+                        <li><a href="Terms.html" class="text-sm text-zinc-400 hover:text-white transition">Terms</a></li>
+                        <li><a href="Cookie-Policy.html" class="text-sm text-zinc-400 hover:text-white transition">Cookies</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4 text-sm">Resources</h4>
+                    <ul class="space-y-3">
+                        <li><a href="Help & FAQ.html" class="text-sm text-zinc-400 hover:text-white transition">Help</a></li>
+                        
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-zinc-900 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-sm text-zinc-500">© 2026 PASSCODE. All rights reserved.</p>
+                <div class="flex items-center gap-2 text-xs text-zinc-500">
+                    <i class="fa-solid fa-lock" style="color: #6C5CE7;"></i>
+                    <span> Type II Compliant</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        closeMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            document.body.style.overflow = '';
+        });
+
+        // Copy email to clipboard
+        const copyEmailBtn = document.getElementById('copy-email');
+        const emailText = document.getElementById('email-text').textContent;
+        
+        copyEmailBtn.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(emailText);
+                const icon = copyEmailBtn.querySelector('i');
+                icon.classList.remove('fa-copy');
+                icon.classList.add('fa-check');
+                copyEmailBtn.style.color = '#10b981';
+                
+                setTimeout(() => {
+                    icon.classList.remove('fa-check');
+                    icon.classList.add('fa-copy');
+                    copyEmailBtn.style.color = '';
+                }, 2000);
+            } catch (err) {
+                console.error('Failed to copy email:', err);
+            }
+        });
+
+        // Form validation and submission
+        const form = document.getElementById('contact-form');
+        const successMessage = document.getElementById('success-message');
+        
+        const fields = {
+            name: {
+                el: document.getElementById('name'),
+                error: document.getElementById('name-error'),
+                validate: (val) => val.trim().length >= 2
+            },
+            email: {
+                el: document.getElementById('email'),
+                error: document.getElementById('email-error'),
+                validate: (val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim())
+            },
+            company: {
+                el: document.getElementById('company'),
+                error: document.getElementById('company-error'),
+                validate: (val) => val.trim().length >= 2
+            },
+            useCase: {
+                el: document.getElementById('use-case'),
+                error: document.getElementById('usecase-error'),
+                validate: (val) => val.trim().length >= 20
+            }
+        };
+
+        // Real-time validation
+        Object.values(fields).forEach(field => {
+            field.el.addEventListener('blur', () => {
+                validateField(field);
+            });
+            field.el.addEventListener('input', () => {
+                if (field.error.classList.contains('show')) {
+                    validateField(field);
+                }
+            });
+        });
+
+        function validateField(field) {
+            const isValid = field.validate(field.el.value);
+            if (isValid) {
+                field.error.classList.remove('show');
+                field.el.style.borderColor = '';
+            } else {
+                field.error.classList.add('show');
+                field.el.style.borderColor = '#f87171';
+            }
+            return isValid;
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            let isFormValid = true;
+            Object.values(fields).forEach(field => {
+                if (!validateField(field)) {
+                    isFormValid = false;
+                }
+            });
+
+            if (isFormValid) {
+                // Show success message
+                successMessage.classList.remove('hidden');
+                form.reset();
+                
+                // Scroll to success message
+                successMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                
+                // Hide success message after 8 seconds
+                setTimeout(() => {
+                    successMessage.classList.add('hidden');
+                }, 8000);
+            } else {
+                // Focus first invalid field
+                const firstInvalid = Object.values(fields).find(f => !f.validate(f.el.value));
+                if (firstInvalid) firstInvalid.el.focus();
+            }
+        });
+
+        // Smooth details animation
+        document.querySelectorAll('details').forEach((detail) => {
+            detail.addEventListener('toggle', (e) => {
+                if (detail.open) {
+                    document.querySelectorAll('details').forEach((other) => {
+                        if (other !== detail && other.open) {
+                            other.open = false;
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+<script>(function(){document.addEventListener("click",function(e){var a=e.target.closest("[data-product-id]");if(!a)return;e.preventDefault();var pid=a.getAttribute("data-product-id");if(pid)parent.postMessage({type:"ecto-artifact-link-click",productId:pid},"*")})})();</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5732490840250273"
+     crossorigin="anonymous"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5732490840250273"
+     crossorigin="anonymous"></script>
+<!-- passcode -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-5732490840250273"
+     data-ad-slot="7144723348"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+</body>
+</html>
